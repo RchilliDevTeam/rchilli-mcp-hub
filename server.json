@@ -25,7 +25,7 @@
         "pkce": true,
         "discovery": "https://mcp.rchilli.ai/.well-known/oauth-authorization-server"
       },
-      "toolsCount": 32,
+      "toolsCount": 33,
       "support": "support@rchilli.com",
       "documentation": "https://docs.rchilli.com/kc/index.html"
     }
