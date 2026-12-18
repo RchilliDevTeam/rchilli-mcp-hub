@@ -1,0 +1,56 @@
+name: RChilli n8n Community Node
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  validate:
+    name: Build and Validate
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+
+    defaults:
+      run:
+        working-directory: platforms/n8n/n8n-nodes-rchilli
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v6
+        with:
+          node-version: '24.24.0'
+          package-manager-cache: false
+
+      - name: Setup pnpm
+        uses: pnpm/action-setup@v4
+        with:
+          version: '12.29.0'
+          run_install: false
+
+      - name: Install dependencies
+        run: pnpm install --frozen-lockfile
+
+      - name: TypeScript validation
+        run: pnpm exec tsc --noEmit
+
+      - name: Build community node
+        run: pnpm run build
+
+      - name: Lint validation
+        run: pnpm run lint
+
+      - name: Run unit tests
+        run: node --test tests/*.test.cjs
+
+      - name: Inspect npm package
+        run: npm pack --dry-run --ignore-scripts
+
+      - name: Dependency security audit
+        run: pnpm audit --prod
