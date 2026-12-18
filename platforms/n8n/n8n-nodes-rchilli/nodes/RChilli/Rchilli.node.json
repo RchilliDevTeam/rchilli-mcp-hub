@@ -1,0 +1,33 @@
+
+{
+	"node": "n8n-nodes-rchilli.rchilli",
+	"nodeVersion": "1.0",
+	"codexVersion": "1.0",
+	"categories": [
+		"Miscellaneous"
+	],
+	"resources": {
+		"credentialDocumentation": [
+			{
+				"url": "https://github.com/RchilliDevTeam/rchilli-mcp-hub/tree/main/platforms/n8n"
+			}
+		],
+		"primaryDocumentation": [
+			{
+				"url": "https://github.com/RchilliDevTeam/rchilli-mcp-hub/tree/main/platforms/n8n"
+			}
+		]
+	},
+	"alias": [
+		"RChilli",
+		"MCP",
+		"Recruitment",
+		"Resume Parsing",
+		"Job Description Parsing",
+		"Candidate Matching",
+		"Talent Intelligence",
+		"Skill Analysis",
+		"HR Tech",
+		"AI Recruitment"
+	]
+}

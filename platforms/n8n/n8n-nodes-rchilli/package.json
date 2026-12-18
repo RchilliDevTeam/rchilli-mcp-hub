@@ -1,0 +1,59 @@
+{
+    "name": "n8n-nodes-rchilli",
+    "version": "1.0.0",
+    "description": "Official RChilli integration for n8n providing AI-powered recruitment and talent intelligence through the RChilli MCP Hub.",
+    "license": "MIT",
+    "homepage": "https://www.rchilli.com/",
+    "keywords": [
+        "n8n-community-node-package"
+    ],
+    "author": {
+        "name": "RChilli Inc.",
+        "email": "rchilli@rchilli.com"
+    },
+    "repository": {
+        "type": "git",
+        "url": "git+https://github.com/RchilliDevTeam/rchilli-mcp-hub.git",
+        "directory": "platforms/n8n/n8n-nodes-rchilli"
+    },
+    "scripts": {
+        "build": "n8n-node build",
+        "build:watch": "tsc --watch",
+        "dev": "n8n-node dev",
+        "lint": "n8n-node lint",
+        "lint:fix": "n8n-node lint --fix",
+        "release": "n8n-node release",
+        "prepublishOnly": "n8n-node prerelease"
+    },
+    "files": [
+        "dist/credentials/RChilliOAuth2Api.credentials.js",
+        "dist/credentials/rchilli.png",
+        "dist/nodes/RChilli/Rchilli.node.js",
+        "dist/nodes/RChilli/Rchilli.node.json",
+        "dist/nodes/RChilli/GenericFunctions.js",
+        "dist/nodes/RChilli/rchilli.svg",
+        "dist/nodes/RChilli/rchilli.dark.svg",
+        "dist/nodes/RChilli/operations/*.js",
+        "dist/nodes/RChilli/transport/*.js"
+    ],
+    "n8n": {
+        "n8nNodesApiVersion": 1,
+        "strict": true,
+        "credentials": [
+            "dist/credentials/RChilliOAuth2Api.credentials.js"
+        ],
+        "nodes": [
+            "dist/nodes/RChilli/Rchilli.node.js"
+        ]
+    },
+    "devDependencies": {
+        "@n8n/node-cli": "1.6.5",
+        "eslint": "9.32.0",
+        "prettier": "3.6.2",
+        "release-it": "^21.1.0",
+        "typescript": "5.9.2"
+    },
+    "peerDependencies": {
+        "n8n-workflow": "*"
+    }
+}

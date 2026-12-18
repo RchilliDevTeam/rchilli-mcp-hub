@@ -1,0 +1,12 @@
+allowBuilds:
+  cpu-features: false
+  eslint-plugin-n8n-nodes-base: true
+  isolated-vm: false
+  ssh2: false
+minimumReleaseAgeExclude:
+  - '@n8n/ai-node-sdk@1.6.5'
+  - '@n8n/ai-utilities@1.6.5'
+  - '@n8n/backend-common@2.6.4'
+  - '@n8n/backend-network@2.6.5'
+  - '@n8n/config@3.6.3'
+  - '@n8n/node-cli@1.6.5'
