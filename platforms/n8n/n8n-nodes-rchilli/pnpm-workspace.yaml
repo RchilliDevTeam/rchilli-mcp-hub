@@ -10,3 +10,5 @@ minimumReleaseAgeExclude:
   - '@n8n/backend-network@2.6.5'
   - '@n8n/config@3.6.3'
   - '@n8n/node-cli@1.6.5'
+overrides:
+  "@n8n/utils@2.6.2>semver": "7.8.6"
