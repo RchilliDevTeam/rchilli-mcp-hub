@@ -1,6 +1,6 @@
 {
     "name": "n8n-nodes-rchilli",
-    "version": "1.0.0",
+    "version": "1.0.1",
     "description": "Official RChilli integration for n8n providing AI-powered recruitment and talent intelligence through the RChilli MCP Hub.",
     "license": "MIT",
     "homepage": "https://www.rchilli.com/",

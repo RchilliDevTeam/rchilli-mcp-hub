@@ -6,6 +6,8 @@
  * MCP tool through the authenticated MCP client.
  */
 
+import { jsonParse } from 'n8n-workflow';
+
 import type { McpClient } from '../transport/McpClient';
 
 import type {
@@ -54,16 +56,9 @@ export function parseToolArguments(
 		return {};
 	}
 
-	let parsed: unknown;
-
-	try {
-		parsed = JSON.parse(input);
-	} catch {
-		// eslint-disable-next-line @n8n/community-nodes/require-node-api-error
-		throw new Error(
-			'Tool arguments contain invalid JSON.',
-		);
-	}
+	const parsed = jsonParse<unknown>(input, {
+		errorMessage: 'Tool arguments contain invalid JSON.',
+	});
 
 	if (!isObject(parsed)) {
 		throw new Error(

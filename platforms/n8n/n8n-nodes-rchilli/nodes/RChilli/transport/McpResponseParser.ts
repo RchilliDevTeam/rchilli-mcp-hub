@@ -6,6 +6,8 @@
  * received through MCP Streamable HTTP transport.
  */
 
+import { jsonParse } from 'n8n-workflow';
+
 import {
 	JSON_RPC_VERSION,
 	type JsonObject,
@@ -73,17 +75,19 @@ export function getResponseHeader(
  * in parsing errors.
  */
 function parseJson(value: string): unknown {
-	try {
-		return JSON.parse(value) as unknown;
-	} catch {
-		// The transport layer is independent of the n8n execution context.
-		// Transport errors are converted to n8n-specific errors
-		// at the node execution boundary.
-		// eslint-disable-next-line @n8n/community-nodes/require-node-api-error
+	const invalidJson = Symbol('invalid-json');
+
+	const parsed = jsonParse<unknown>(value, {
+		fallbackValue: invalidJson,
+	});
+
+	if (parsed === invalidJson) {
 		throw new McpProtocolError(
 			'Invalid JSON received from the MCP server.',
 		);
 	}
+
+	return parsed;
 }
 
 /**
