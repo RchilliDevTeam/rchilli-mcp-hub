@@ -2,6 +2,12 @@ name: RChilli n8n Community Node
 
 on:
   workflow_dispatch:
+    inputs:
+      stage_release:
+        description: 'Stage npm package for release approval'
+        required: true
+        type: boolean
+        default: false
 
 permissions:
   contents: read
@@ -54,3 +60,63 @@ jobs:
 
       - name: Dependency security audit
         run: pnpm audit --prod
+
+      - name: Create release package
+        run: npm pack --ignore-scripts
+
+      - name: Generate package checksum
+        run: sha256sum n8n-nodes-rchilli-*.tgz > SHA256SUMS
+
+      - name: Upload validated package
+        uses: actions/upload-artifact@v4
+        with:
+          name: rchilli-n8n-release
+          path: |
+            platforms/n8n/n8n-nodes-rchilli/n8n-nodes-rchilli-*.tgz
+            platforms/n8n/n8n-nodes-rchilli/SHA256SUMS
+          if-no-files-found: error
+          retention-days: 7
+
+  stage:
+    name: Stage npm Release
+    needs: validate
+    if: ${{ inputs.stage_release == true && github.ref == 'refs/heads/main' }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+
+    environment: npm-production
+
+    permissions:
+      contents: read
+      id-token: write
+
+    concurrency:
+      group: rchilli-n8n-npm-release
+      cancel-in-progress: false
+
+    steps:
+      - name: Setup Node.js
+        uses: actions/setup-node@v6
+        with:
+          node-version: '24.24.0'
+          registry-url: 'https://registry.npmjs.org'
+          package-manager-cache: false
+
+      - name: Setup npm
+        run: npm install --global npm@11.21.3
+
+      - name: Download validated package
+        uses: actions/download-artifact@v4
+        with:
+          name: rchilli-n8n-release
+          path: release
+
+      - name: Verify package checksum
+        working-directory: release
+        run: sha256sum --check SHA256SUMS
+
+      - name: Stage package with provenance
+        working-directory: release
+        run: npm stage publish ./n8n-nodes-rchilli-*.tgz --access public --provenance --ignore-scripts
+        env:
+          NODE_AUTH_TOKEN: ${{ secrets.NPM_TOKEN }}
