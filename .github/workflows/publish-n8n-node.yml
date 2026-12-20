@@ -1,3 +1,4 @@
+
 name: RChilli n8n Community Node
 
 on:
@@ -118,5 +119,3 @@ jobs:
       - name: Stage package with provenance
         working-directory: release
         run: npm stage publish ./n8n-nodes-rchilli-*.tgz --access public --provenance --ignore-scripts
-        env:
-          NODE_AUTH_TOKEN: ${{ secrets.NPM_TOKEN }}
