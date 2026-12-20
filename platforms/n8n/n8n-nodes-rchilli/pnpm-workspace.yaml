@@ -3,6 +3,7 @@ allowBuilds:
   eslint-plugin-n8n-nodes-base: true
   isolated-vm: false
   ssh2: false
+
 minimumReleaseAgeExclude:
   - '@n8n/ai-node-sdk@1.6.5'
   - '@n8n/ai-utilities@1.6.5'
@@ -10,5 +11,6 @@ minimumReleaseAgeExclude:
   - '@n8n/backend-network@2.6.5'
   - '@n8n/config@3.6.3'
   - '@n8n/node-cli@1.6.5'
+
 overrides:
-  "@n8n/utils@2.6.2>semver": "7.8.6"
+  "@n8n/utils@2.7.1>semver": "7.8.6"
