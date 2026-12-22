@@ -213,7 +213,7 @@ test('Validate main node identity', () => {
 
 	assert.equal(
 		node.description.displayName,
-		'RChilli',
+		'RChilli MCP',
 	);
 
 	assert.equal(
@@ -493,7 +493,7 @@ test('Reject unsupported node operation', async () => {
 
 	await assert.rejects(
 		() => node.execute.call(context),
-		/Unsupported RChilli operation/,
+		/Unsupported RChilli MCP operation/,
 	);
 
 	assert.equal(requests.length, 0);

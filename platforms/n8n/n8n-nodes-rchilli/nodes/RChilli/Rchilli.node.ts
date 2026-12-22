@@ -1,8 +1,12 @@
 
 /**
- * RChilli MCP Hub - n8n Community Node
+ * RChilli MCP - n8n Integration
  *
- * Provides dynamic MCP tool discovery and execution
+ * Provides access to RChilli's platform-independent recruitment
+ * and talent intelligence capabilities through the
+ * Model Context Protocol (MCP).
+ *
+ * Supports dynamic MCP tool discovery and execution
  * using authenticated Streamable HTTP transport.
  */
 
@@ -35,7 +39,7 @@ import { executeTool } from './operations/ExecuteTool';
 
 export class Rchilli implements INodeType {
 	description: INodeTypeDescription = {
-		displayName: 'RChilli',
+		displayName: 'RChilli MCP',
 		name: 'rchilli',
 
 		icon: {
@@ -50,10 +54,10 @@ export class Rchilli implements INodeType {
 		subtitle: '={{$parameter["operation"]}}',
 
 		description:
-			'Discover and execute RChilli recruitment and talent intelligence tools',
+			'Access AI-powered recruitment and talent intelligence capabilities through RChilli MCP',
 
 		defaults: {
-			name: 'RChilli',
+			name: 'RChilli MCP',
 		},
 
 		inputs: [NodeConnectionTypes.Main],
@@ -79,14 +83,14 @@ export class Rchilli implements INodeType {
 						value: 'executeTool',
 						action: 'Execute an MCP tool',
 						description:
-							'Execute a selected RChilli MCP tool',
+							'Execute a selected RChilli MCP tool using its supported input parameters',
 					},
 					{
 						name: 'List Tools',
 						value: 'listTools',
 						action: 'List available MCP tools',
 						description:
-							'Discover available RChilli MCP tools',
+							'Discover available tools and their input schemas from RChilli MCP',
 					},
 				],
 
@@ -130,13 +134,14 @@ export class Rchilli implements INodeType {
 				required: true,
 
 				description:
-					'JSON arguments matching the selected MCP tool input schema',
+					'Provide JSON arguments matching the selected RChilli MCP tool input schema',
 			},
 		],
 	};
 
 	/**
-	 * Dynamically loads available MCP tools.
+	 * Dynamically discovers available tools
+	 * from the RChilli MCP Hub.
 	 */
 	methods = {
 		loadOptions: {
@@ -157,7 +162,8 @@ export class Rchilli implements INodeType {
 	};
 
 	/**
-	 * Executes the selected operation for each input item.
+	 * Executes the selected RChilli MCP operation
+	 * for each input item.
 	 */
 	async execute(
 		this: IExecuteFunctions,
@@ -235,7 +241,7 @@ export class Rchilli implements INodeType {
 						default:
 							throw new NodeOperationError(
 								this.getNode(),
-								'Unsupported RChilli operation.',
+								'Unsupported RChilli MCP operation.',
 								{ itemIndex },
 							);
 					}
@@ -250,7 +256,7 @@ export class Rchilli implements INodeType {
 					const message =
 						error instanceof Error
 							? error.message
-							: 'RChilli operation failed.';
+							: 'RChilli MCP operation failed.';
 
 					if (this.continueOnFail()) {
 						returnData.push({
