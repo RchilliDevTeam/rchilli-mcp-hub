@@ -1,11 +1,17 @@
 {
     "name": "n8n-nodes-rchilli",
-    "version": "1.0.1",
-    "description": "Official RChilli integration for n8n providing AI-powered recruitment and talent intelligence through the RChilli MCP Hub.",
+    "version": "1.0.2",
+    "description": "RChilli MCP provides AI-powered recruitment, talent intelligence, resume parsing, job description parsing, candidate matching, and skill analysis through the Model Context Protocol. This package provides the n8n integration for RChilli MCP.",
     "license": "MIT",
     "homepage": "https://www.rchilli.com/",
     "keywords": [
-        "n8n-community-node-package"
+        "n8n-community-node-package",
+        "rchilli",
+        "mcp",
+        "model-context-protocol",
+        "recruitment",
+        "talent-intelligence",
+        "resume-parsing"
     ],
     "author": {
         "name": "RChilli Inc.",

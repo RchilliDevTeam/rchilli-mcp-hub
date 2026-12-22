@@ -1,11 +1,12 @@
+
 /**
- * RChilli MCP Hub - OAuth2 Credentials
+ * RChilli MCP - OAuth2 Credentials
  *
- * Uses the n8n OAuth2 credential framework to authenticate
- * with the RChilli MCP Hub.
+ * Uses the n8n OAuth2 credential framework to securely
+ * authenticate with the platform-independent RChilli MCP Hub.
  *
- * Initial implementation supports the Client Credentials
- * grant type for server-to-server authentication.
+ * Supports the OAuth 2.0 Client Credentials grant type
+ * for server-to-server authentication.
  */
 
 import type { ICredentialType, INodeProperties } from 'n8n-workflow';
@@ -13,7 +14,7 @@ import type { ICredentialType, INodeProperties } from 'n8n-workflow';
 export class RChilliOAuth2Api implements ICredentialType {
 	name = 'rchilliOAuth2Api';
 
-	displayName = 'RChilli OAuth2 API';
+	displayName = 'RChilli MCP OAuth2 API';
 
 	icon = 'file:rchilli.png' as const;
 
