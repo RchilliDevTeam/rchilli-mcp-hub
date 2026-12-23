@@ -1,4 +1,3 @@
-
 /**
  * RChilli MCP Hub - MCP Client Unit Tests
  *
@@ -353,4 +352,115 @@ test('Preserve MCP tool-level errors', async () => {
 	const result = await client.callTool('mock_resume_tool');
 
 	assert.equal(result.isError, true);
+});
+
+test('Negotiate literal MCP protocol 2025-11-25 and propagate headers', async () => {
+ const { transport, requests } = createMockTransport();
+ const client = new McpClient(async options => {
+  const response = await transport(options);
+  if (options.body?.method === 'initialize') response.body.result.protocolVersion = '2025-11-25';
+  return response;
+ });
+ const result = await client.initialize();
+ assert.equal(requests[0].body.params.protocolVersion, '2025-11-25');
+ assert.equal(result.protocolVersion, '2025-11-25');
+ await client.ping();
+ await client.close();
+ assert.equal(requests.length, 4);
+ for (const request of requests.slice(1)) {
+  const headers = Object.fromEntries(Object.entries(request.headers).map(([k,v]) => [k.toLowerCase(), v]));
+  assert.equal(headers['mcp-protocol-version'], '2025-11-25');
+ }
+});
+
+// Security regression tests (synthetic values only).
+test('Do not expose unsupported protocol version', async () => {
+ const { transport, requests } = createMockTransport();
+ const marker = 'SYNTHETIC_PRIVATE_PROTOCOL';
+ const client = new McpClient(async options => {
+  const response = await transport(options);
+  response.body.result.protocolVersion = marker;
+  return response;
+ });
+ await assert.rejects(() => client.initialize(), error => {
+  assert.equal(error.message, 'Unsupported MCP protocol version.');
+  for (const value of [error.message, error.stack, JSON.stringify(error)]) assert.ok(!String(value).includes(marker));
+  return true;
+ });
+ assert.equal(requests.length, 1);
+ assert.equal(client.getSession().sessionId, undefined);
+});
+
+for (const [label, headers] of [
+ ['empty', {'Mcp-Session-Id': ''}],
+ ['CRLF', {'Mcp-Session-Id': 'SYNTHETIC_PRIVATE\r\nvalue'}],
+ ['space', {'Mcp-Session-Id': 'invalid session'}],
+ ['non-ASCII', {'Mcp-Session-Id': 'invalid\u00e9'}],
+ ['multiple values', {'Mcp-Session-Id': ['one', 'two']}],
+ ['duplicate names', {'Mcp-Session-Id': 'one', 'mcp-session-id': 'two'}],
+ ['combined values', {'Mcp-Session-Id': 'one,two'}],
+]) {
+ test(`Reject ${label} session ID before notification`, async () => {
+  const { transport, requests } = createMockTransport();
+  const client = new McpClient(async options => {
+   const response = await transport(options);
+   response.headers = {'content-type': 'application/json', ...headers};
+   return response;
+  });
+  await assert.rejects(() => client.initialize(), {message: 'Invalid MCP session ID.'});
+  assert.equal(requests.length, 1);
+  assert.equal(client.getSession().sessionId, undefined);
+  assert.equal(client.getSession().initialized, false);
+ });
+}
+
+test('Allow stateless MCP initialization', async () => {
+ const { transport, requests } = createMockTransport();
+ const client = new McpClient(async options => {
+  const response = await transport(options);
+  delete response.headers['Mcp-Session-Id'];
+  return response;
+ });
+ await client.initialize();
+ await client.close();
+ assert.equal(requests.length, 2);
+ assert.equal(requests[1].headers['Mcp-Session-Id'], undefined);
+});
+
+test('Accept a single session header array value', async () => {
+ const { transport, requests } = createMockTransport();
+ const client = new McpClient(async options => {
+  const response = await transport(options);
+  if (options.body?.method === 'initialize') response.headers['Mcp-Session-Id'] = ['mock-session-123'];
+  return response;
+ });
+ await client.initialize();
+ assert.equal(requests[1].headers['Mcp-Session-Id'], 'mock-session-123');
+});
+
+test('Attempt cleanup after failed initialized notification without masking failure', async () => {
+ const { transport, requests } = createMockTransport();
+ const client = new McpClient(async options => {
+  const response = await transport(options);
+  if (options.body?.method === 'notifications/initialized') return {...response, statusCode: 500};
+  if (options.method === 'DELETE') throw new Error('Synthetic cleanup failure');
+  return response;
+ });
+ await assert.rejects(() => client.initialize(), /MCP HTTP request failed with status 500/);
+ assert.equal(requests.length, 3);
+ assert.equal(requests[2].method, 'DELETE');
+ assert.equal(client.getSession().sessionId, undefined);
+ assert.equal(client.getSession().initialized, false);
+});
+
+test('Clear local session when explicit termination fails', async () => {
+ const { transport } = createMockTransport();
+ const client = new McpClient(async options => {
+  const response = await transport(options);
+  return options.method === 'DELETE' ? {...response, statusCode: 500} : response;
+ });
+ await client.initialize();
+ await assert.rejects(() => client.close(), /MCP HTTP request failed with status 500/);
+ assert.equal(client.getSession().sessionId, undefined);
+ assert.equal(client.getSession().initialized, false);
 });

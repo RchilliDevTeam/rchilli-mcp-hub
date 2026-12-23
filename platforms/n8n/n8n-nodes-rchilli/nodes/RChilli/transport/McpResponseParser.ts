@@ -4,6 +4,14 @@
  *
  * Handles JSON and Server-Sent Event responses
  * received through MCP Streamable HTTP transport.
+ *
+ * Security:
+ * - Sanitizes remote JSON-RPC error messages.
+ * - Prevents exposure of remote error data.
+ * - Preserves JSON-RPC error codes.
+ * - Prevents exposure of malformed response content.
+ *
+ * Copyright (c) 2026 RChilli Inc.
  */
 
 import { jsonParse } from 'n8n-workflow';
@@ -16,6 +24,10 @@ import {
 	type JsonRpcError,
 	type McpHttpResponse,
 } from './McpTypes';
+
+import {
+	getSafeProtocolErrorMessage,
+} from './McpSecurity';
 
 /**
  * Represents a JSON-RPC protocol error.
@@ -284,16 +296,26 @@ export function findMcpResponse(
 }
 
 /**
- * Extracts the result or raises a JSON-RPC protocol error.
+ * Extracts the result or raises a sanitized JSON-RPC
+ * protocol error.
+ *
+ * Remote error messages and error data are intentionally
+ * excluded because they may contain sensitive information.
+ *
+ * The original numeric JSON-RPC error code is preserved
+ * for protocol-level error handling.
+ *
+ * Successful tool results remain unchanged.
  */
 export function extractMcpResult(
 	response: JsonRpcResponse,
 ): unknown {
 	if ('error' in response) {
+		const errorCode = response.error.code;
+
 		throw new McpProtocolError(
-			response.error.message,
-			response.error.code,
-			response.error.data,
+			getSafeProtocolErrorMessage(errorCode),
+			errorCode,
 		);
 	}
 
@@ -303,6 +325,9 @@ export function extractMcpResult(
 /**
  * Parses an HTTP response and extracts the matching
  * JSON-RPC result.
+ *
+ * HTTP failures expose only the status code and never
+ * include the raw response body or response headers.
  */
 export function parseMcpResponse(
 	response: McpHttpResponse,

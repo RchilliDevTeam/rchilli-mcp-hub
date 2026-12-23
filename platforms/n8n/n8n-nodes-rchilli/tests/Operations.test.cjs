@@ -1,4 +1,3 @@
-
 /**
  * RChilli MCP Hub - Operation Unit Tests
  *
@@ -357,4 +356,29 @@ test('Preserve tool-level errors', async () => {
 
 	assert.deepEqual(result, expected);
 	assert.equal(result.isError, true);
+});
+
+test('Reject non-string tool name without execution', async () => {
+ const {client,calls} = createMockClient();
+ for (const name of [null, 123, {}, undefined]) {
+  await assert.rejects(() => executeTool(client,name,{}), /An MCP tool must be selected/);
+ }
+ assert.equal(calls.length,0);
+});
+
+
+test('Reject unsafe nested argument keys before execution', async () => {
+ const {client,calls}=createMockClient();
+ await assert.rejects(()=>executeTool(client,'sample_tool','{"nested":[{"__proto__":{}}]}'), /unsafe object keys/);
+ assert.equal(calls.length,0);
+});
+test('Reject circular and non-JSON arguments', () => {
+ const circular={}; circular.self=circular;
+ assert.throws(()=>parseToolArguments(circular), /circular references/);
+ for(const value of [NaN,Infinity,undefined,1n,new Date(),()=>{},new Map(),Array(2)]) assert.throws(()=>parseToolArguments({value}), /unsupported JSON values/);
+});
+test('Preserve shared references and multilingual Base64 arguments', () => {
+ const shared={text:'Resume: 日本語 हिन्दी',file:Buffer.from('synthetic').toString('base64')};
+ const input={first:shared,second:shared,skills:['Python',null,true,2]};
+ assert.deepEqual(parseToolArguments(input),input);
 });

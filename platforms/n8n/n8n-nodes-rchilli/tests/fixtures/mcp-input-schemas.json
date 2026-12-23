@@ -1,0 +1,1717 @@
+[
+  {
+    "name": "extract_resume_data",
+    "inputSchema": {
+      "properties": {
+        "resume_text": {
+          "type": "string"
+        },
+        "filename": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "resume_base64": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        }
+      },
+      "type": "object"
+    },
+    "expectedFields": [
+      [
+        "resume_text",
+        "string",
+        false
+      ],
+      [
+        "filename",
+        "string",
+        false
+      ],
+      [
+        "resume_base64",
+        "string",
+        false
+      ]
+    ]
+  },
+  {
+    "name": "extract_resume_data_from_url",
+    "inputSchema": {
+      "properties": {
+        "url": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "url"
+      ],
+      "type": "object"
+    },
+    "expectedFields": [
+      [
+        "url",
+        "string",
+        true
+      ]
+    ]
+  },
+  {
+    "name": "extract_job_data",
+    "inputSchema": {
+      "properties": {
+        "jd_text": {
+          "type": "string"
+        },
+        "jd_base64": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "filename": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        }
+      },
+      "type": "object"
+    },
+    "expectedFields": [
+      [
+        "jd_text",
+        "string",
+        false
+      ],
+      [
+        "jd_base64",
+        "string",
+        false
+      ],
+      [
+        "filename",
+        "string",
+        false
+      ]
+    ]
+  },
+  {
+    "name": "lookup_skill",
+    "inputSchema": {
+      "properties": {
+        "keyword": {
+          "type": "string"
+        },
+        "language": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "locale": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "customvalues": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        }
+      },
+      "required": [
+        "keyword"
+      ],
+      "type": "object"
+    },
+    "expectedFields": [
+      [
+        "keyword",
+        "string",
+        true
+      ],
+      [
+        "language",
+        "string",
+        false
+      ],
+      [
+        "locale",
+        "string",
+        false
+      ],
+      [
+        "customvalues",
+        "string",
+        false
+      ]
+    ]
+  },
+  {
+    "name": "lookup_job_profile",
+    "inputSchema": {
+      "properties": {
+        "keyword": {
+          "type": "string"
+        },
+        "language": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "locale": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "customvalues": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        }
+      },
+      "required": [
+        "keyword"
+      ],
+      "type": "object"
+    },
+    "expectedFields": [
+      [
+        "keyword",
+        "string",
+        true
+      ],
+      [
+        "language",
+        "string",
+        false
+      ],
+      [
+        "locale",
+        "string",
+        false
+      ],
+      [
+        "customvalues",
+        "string",
+        false
+      ]
+    ]
+  },
+  {
+    "name": "autocomplete_skill",
+    "inputSchema": {
+      "properties": {
+        "keyword": {
+          "type": "string"
+        },
+        "language": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "locale": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "customvalues": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        }
+      },
+      "required": [
+        "keyword"
+      ],
+      "type": "object"
+    },
+    "expectedFields": [
+      [
+        "keyword",
+        "string",
+        true
+      ],
+      [
+        "language",
+        "string",
+        false
+      ],
+      [
+        "locale",
+        "string",
+        false
+      ],
+      [
+        "customvalues",
+        "string",
+        false
+      ]
+    ]
+  },
+  {
+    "name": "autocomplete_job_profile",
+    "inputSchema": {
+      "properties": {
+        "keyword": {
+          "type": "string"
+        },
+        "language": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "locale": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "customvalues": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        }
+      },
+      "required": [
+        "keyword"
+      ],
+      "type": "object"
+    },
+    "expectedFields": [
+      [
+        "keyword",
+        "string",
+        true
+      ],
+      [
+        "language",
+        "string",
+        false
+      ],
+      [
+        "locale",
+        "string",
+        false
+      ],
+      [
+        "customvalues",
+        "string",
+        false
+      ]
+    ]
+  },
+  {
+    "name": "redact_resume",
+    "inputSchema": {
+      "properties": {
+        "resume_text": {
+          "type": "string"
+        },
+        "filename": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "jsondata": {
+          "type": "string"
+        },
+        "maskfields": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "items": {
+                "type": "string"
+              },
+              "type": "array"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "masktype": {
+          "enum": [
+            "x-value",
+            "null-value"
+          ],
+          "type": "string"
+        },
+        "highlightcolor": {
+          "anyOf": [
+            {
+              "enum": [
+                "red",
+                "yellow",
+                "black",
+                "blue",
+                "cyan",
+                "gray",
+                "lightgray",
+                "darkgray",
+                "green",
+                "magenta",
+                "orange",
+                "pink",
+                "white"
+              ],
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "abbfieldcolor": {
+          "anyOf": [
+            {
+              "enum": [
+                "red",
+                "yellow",
+                "black",
+                "blue",
+                "cyan",
+                "gray",
+                "lightgray",
+                "darkgray",
+                "green",
+                "magenta",
+                "orange",
+                "pink",
+                "white"
+              ],
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "abbreviationfields": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "items": {
+                "type": "string"
+              },
+              "type": "array"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "abbreviation": {
+          "anyOf": [
+            {
+              "type": "boolean"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "resume_base64": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        }
+      },
+      "type": "object"
+    },
+    "expectedFields": [
+      [
+        "resume_text",
+        "string",
+        false
+      ],
+      [
+        "filename",
+        "string",
+        false
+      ],
+      [
+        "jsondata",
+        "string",
+        false
+      ],
+      [
+        "maskfields",
+        "string",
+        false
+      ],
+      [
+        "masktype",
+        "options",
+        false
+      ],
+      [
+        "highlightcolor",
+        "options",
+        false
+      ],
+      [
+        "abbfieldcolor",
+        "options",
+        false
+      ],
+      [
+        "abbreviationfields",
+        "string",
+        false
+      ],
+      [
+        "abbreviation",
+        "boolean",
+        false
+      ],
+      [
+        "resume_base64",
+        "string",
+        false
+      ]
+    ]
+  },
+  {
+    "name": "reformat_resume_with_template",
+    "inputSchema": {
+      "properties": {
+        "resume_text": {
+          "type": "string"
+        },
+        "filename": {
+          "type": "string"
+        },
+        "outputtype": {
+          "anyOf": [
+            {
+              "enum": [
+                "pdf",
+                "doc",
+                "docx",
+                "rtf",
+                "html"
+              ],
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "templatekey": {
+          "anyOf": [
+            {
+              "enum": [
+                "TM001",
+                "TM002",
+                "TM003",
+                "TM004",
+                "TM005",
+                "TM006"
+              ],
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "templatedata": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "json_text": {
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "expectedFields": [
+      [
+        "resume_text",
+        "string",
+        false
+      ],
+      [
+        "filename",
+        "string",
+        false
+      ],
+      [
+        "outputtype",
+        "options",
+        false
+      ],
+      [
+        "templatekey",
+        "options",
+        false
+      ],
+      [
+        "templatedata",
+        "string",
+        false
+      ],
+      [
+        "json_text",
+        "string",
+        false
+      ]
+    ]
+  },
+  {
+    "name": "convert_document_format",
+    "inputSchema": {
+      "properties": {
+        "resume_text": {
+          "type": "string"
+        },
+        "document_base64": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "filename": {
+          "type": "string"
+        },
+        "outputtype": {
+          "anyOf": [
+            {
+              "enum": [
+                "pdf",
+                "doc",
+                "docx",
+                "rtf",
+                "html"
+              ],
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "facedetection": {
+          "anyOf": [
+            {
+              "enum": [
+                "true",
+                "false"
+              ],
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        }
+      },
+      "type": "object"
+    },
+    "expectedFields": [
+      [
+        "resume_text",
+        "string",
+        false
+      ],
+      [
+        "document_base64",
+        "string",
+        false
+      ],
+      [
+        "filename",
+        "string",
+        false
+      ],
+      [
+        "outputtype",
+        "options",
+        false
+      ],
+      [
+        "facedetection",
+        "options",
+        false
+      ]
+    ]
+  },
+  {
+    "name": "tag_entities",
+    "inputSchema": {
+      "properties": {
+        "text": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "text"
+      ],
+      "type": "object"
+    },
+    "expectedFields": [
+      [
+        "text",
+        "string",
+        true
+      ]
+    ]
+  },
+  {
+    "name": "extract_contacts",
+    "inputSchema": {
+      "properties": {
+        "text": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "text"
+      ],
+      "type": "object"
+    },
+    "expectedFields": [
+      [
+        "text",
+        "string",
+        true
+      ]
+    ]
+  },
+  {
+    "name": "geolocate",
+    "inputSchema": {
+      "properties": {
+        "json_text": {
+          "type": "string"
+        },
+        "location": {
+          "anyOf": [
+            {
+              "items": {},
+              "type": "array"
+            },
+            {
+              "additionalProperties": true,
+              "type": "object"
+            },
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        }
+      },
+      "type": "object"
+    },
+    "expectedFields": [
+      [
+        "json_text",
+        "string",
+        false
+      ],
+      [
+        "location",
+        "string",
+        false
+      ]
+    ]
+  },
+  {
+    "name": "classify_job_zone",
+    "inputSchema": {
+      "properties": {
+        "resume_text": {
+          "type": "string"
+        },
+        "filename": {
+          "type": "string"
+        },
+        "requesttype": {
+          "enum": [
+            "Resume",
+            "JD"
+          ],
+          "type": "string"
+        },
+        "json_text": {
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "expectedFields": [
+      [
+        "resume_text",
+        "string",
+        false
+      ],
+      [
+        "filename",
+        "string",
+        false
+      ],
+      [
+        "requesttype",
+        "options",
+        false
+      ],
+      [
+        "json_text",
+        "string",
+        false
+      ]
+    ]
+  },
+  {
+    "name": "index_document",
+    "inputSchema": {
+      "properties": {
+        "documentid": {
+          "minLength": 1,
+          "type": "string"
+        },
+        "filedata": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "filename": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "indextype": {
+          "enum": [
+            "Resume",
+            "JD"
+          ],
+          "type": "string"
+        },
+        "index_detail_text": {
+          "type": "boolean"
+        },
+        "commit": {
+          "type": "boolean"
+        },
+        "check_duplicate": {
+          "type": "boolean"
+        },
+        "duplicate_fields": {
+          "anyOf": [
+            {
+              "items": {
+                "type": "string"
+              },
+              "type": "array"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "update_duplicate": {
+          "type": "boolean"
+        },
+        "use_v4": {
+          "type": "boolean"
+        },
+        "document_text": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "documentid"
+      ],
+      "type": "object"
+    },
+    "expectedFields": [
+      [
+        "documentid",
+        "string",
+        true
+      ],
+      [
+        "filedata",
+        "string",
+        false
+      ],
+      [
+        "filename",
+        "string",
+        false
+      ],
+      [
+        "indextype",
+        "options",
+        false
+      ],
+      [
+        "index_detail_text",
+        "boolean",
+        false
+      ],
+      [
+        "commit",
+        "boolean",
+        false
+      ],
+      [
+        "check_duplicate",
+        "boolean",
+        false
+      ],
+      [
+        "duplicate_fields",
+        "array",
+        false
+      ],
+      [
+        "update_duplicate",
+        "boolean",
+        false
+      ],
+      [
+        "use_v4",
+        "boolean",
+        false
+      ],
+      [
+        "document_text",
+        "string",
+        false
+      ]
+    ]
+  },
+  {
+    "name": "search_indexed_documents",
+    "inputSchema": {
+      "properties": {
+        "keyword": {
+          "type": "string"
+        },
+        "indextype": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "keyword"
+      ],
+      "type": "object"
+    },
+    "expectedFields": [
+      [
+        "keyword",
+        "string",
+        true
+      ],
+      [
+        "indextype",
+        "string",
+        false
+      ]
+    ]
+  },
+  {
+    "name": "find_matches_in_index",
+    "inputSchema": {
+      "properties": {
+        "index_type": {
+          "enum": [
+            "Resume",
+            "JD"
+          ],
+          "type": "string"
+        },
+        "doc_type": {
+          "enum": [
+            "Resume",
+            "JD"
+          ],
+          "type": "string"
+        },
+        "document_text": {
+          "type": "string"
+        },
+        "document_base64": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "document_filename": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        }
+      },
+      "type": "object"
+    },
+    "expectedFields": [
+      [
+        "index_type",
+        "options",
+        false
+      ],
+      [
+        "doc_type",
+        "options",
+        false
+      ],
+      [
+        "document_text",
+        "string",
+        false
+      ],
+      [
+        "document_base64",
+        "string",
+        false
+      ],
+      [
+        "document_filename",
+        "string",
+        false
+      ]
+    ]
+  },
+  {
+    "name": "score_resume_against_jd",
+    "inputSchema": {
+      "properties": {
+        "match_type": {
+          "enum": [
+            "Resume to JD",
+            "JD to Resume"
+          ],
+          "type": "string"
+        },
+        "resume_content": {
+          "type": "string"
+        },
+        "resume_file_name": {
+          "type": "string"
+        },
+        "jd_content": {
+          "type": "string"
+        },
+        "jd_file_name": {
+          "type": "string"
+        },
+        "resume_base64": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "jd_base64": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        }
+      },
+      "type": "object"
+    },
+    "expectedFields": [
+      [
+        "match_type",
+        "options",
+        false
+      ],
+      [
+        "resume_content",
+        "string",
+        false
+      ],
+      [
+        "resume_file_name",
+        "string",
+        false
+      ],
+      [
+        "jd_content",
+        "string",
+        false
+      ],
+      [
+        "jd_file_name",
+        "string",
+        false
+      ],
+      [
+        "resume_base64",
+        "string",
+        false
+      ],
+      [
+        "jd_base64",
+        "string",
+        false
+      ]
+    ]
+  },
+  {
+    "name": "score_jd_against_resume",
+    "inputSchema": {
+      "properties": {
+        "jd_content": {
+          "type": "string"
+        },
+        "jd_file_name": {
+          "type": "string"
+        },
+        "resume_content": {
+          "type": "string"
+        },
+        "resume_file_name": {
+          "type": "string"
+        },
+        "jd_base64": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "resume_base64": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        }
+      },
+      "type": "object"
+    },
+    "expectedFields": [
+      [
+        "jd_content",
+        "string",
+        false
+      ],
+      [
+        "jd_file_name",
+        "string",
+        false
+      ],
+      [
+        "resume_content",
+        "string",
+        false
+      ],
+      [
+        "resume_file_name",
+        "string",
+        false
+      ],
+      [
+        "jd_base64",
+        "string",
+        false
+      ],
+      [
+        "resume_base64",
+        "string",
+        false
+      ]
+    ]
+  },
+  {
+    "name": "generate_interview_questions",
+    "inputSchema": {
+      "properties": {
+        "job_description_data": {
+          "type": "string"
+        },
+        "resume_data": {
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "expectedFields": [
+      [
+        "job_description_data",
+        "string",
+        false
+      ],
+      [
+        "resume_data",
+        "string",
+        false
+      ]
+    ]
+  },
+  {
+    "name": "generate_jd",
+    "inputSchema": {
+      "properties": {
+        "job_title": {
+          "type": "string"
+        },
+        "responsibilities": {
+          "type": "string"
+        },
+        "required_qualifications": {
+          "type": "string"
+        },
+        "preferred_skills": {
+          "type": "string"
+        },
+        "company_info": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "job_title"
+      ],
+      "type": "object"
+    },
+    "expectedFields": [
+      [
+        "job_title",
+        "string",
+        true
+      ],
+      [
+        "responsibilities",
+        "string",
+        false
+      ],
+      [
+        "required_qualifications",
+        "string",
+        false
+      ],
+      [
+        "preferred_skills",
+        "string",
+        false
+      ],
+      [
+        "company_info",
+        "string",
+        false
+      ]
+    ]
+  },
+  {
+    "name": "skill_mapping",
+    "inputSchema": {
+      "properties": {
+        "resume_data": {
+          "minLength": 1,
+          "type": "string"
+        }
+      },
+      "required": [
+        "resume_data"
+      ],
+      "type": "object"
+    },
+    "expectedFields": [
+      [
+        "resume_data",
+        "string",
+        true
+      ]
+    ]
+  },
+  {
+    "name": "map_job_to_skills",
+    "inputSchema": {
+      "properties": {
+        "job_title": {
+          "minLength": 1,
+          "type": "string"
+        }
+      },
+      "required": [
+        "job_title"
+      ],
+      "type": "object"
+    },
+    "expectedFields": [
+      [
+        "job_title",
+        "string",
+        true
+      ]
+    ]
+  },
+  {
+    "name": "detect_bias",
+    "inputSchema": {
+      "properties": {
+        "resume_data": {
+          "type": "string"
+        },
+        "job_description_data": {
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "expectedFields": [
+      [
+        "resume_data",
+        "string",
+        false
+      ],
+      [
+        "job_description_data",
+        "string",
+        false
+      ]
+    ]
+  },
+  {
+    "name": "analyze_skill_gap",
+    "inputSchema": {
+      "properties": {
+        "resume_data": {
+          "minLength": 1,
+          "type": "string"
+        },
+        "job_description_data": {
+          "minLength": 1,
+          "type": "string"
+        }
+      },
+      "required": [
+        "resume_data",
+        "job_description_data"
+      ],
+      "type": "object"
+    },
+    "expectedFields": [
+      [
+        "resume_data",
+        "string",
+        true
+      ],
+      [
+        "job_description_data",
+        "string",
+        true
+      ]
+    ]
+  },
+  {
+    "name": "recommend_learning_path",
+    "inputSchema": {
+      "properties": {
+        "resume_data": {
+          "type": "string"
+        },
+        "job_description_data": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "resume_data",
+        "job_description_data"
+      ],
+      "type": "object"
+    },
+    "expectedFields": [
+      [
+        "resume_data",
+        "string",
+        true
+      ],
+      [
+        "job_description_data",
+        "string",
+        true
+      ]
+    ]
+  },
+  {
+    "name": "normalize_candidate_data",
+    "inputSchema": {
+      "properties": {
+        "input_data": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "input_data"
+      ],
+      "type": "object"
+    },
+    "expectedFields": [
+      [
+        "input_data",
+        "string",
+        true
+      ]
+    ]
+  },
+  {
+    "name": "match_end_to_end",
+    "inputSchema": {
+      "properties": {
+        "resume_data": {
+          "minLength": 1,
+          "type": "string"
+        },
+        "job_description_data": {
+          "minLength": 1,
+          "type": "string"
+        }
+      },
+      "required": [
+        "resume_data",
+        "job_description_data"
+      ],
+      "type": "object"
+    },
+    "expectedFields": [
+      [
+        "resume_data",
+        "string",
+        true
+      ],
+      [
+        "job_description_data",
+        "string",
+        true
+      ]
+    ]
+  },
+  {
+    "name": "screen_application_batch",
+    "inputSchema": {
+      "properties": {
+        "session_userkey": {
+          "minLength": 1,
+          "type": "string"
+        },
+        "message": {
+          "minLength": 1,
+          "type": "string"
+        }
+      },
+      "required": [
+        "session_userkey",
+        "message"
+      ],
+      "type": "object"
+    },
+    "expectedFields": [
+      [
+        "session_userkey",
+        "string",
+        true
+      ],
+      [
+        "message",
+        "string",
+        true
+      ]
+    ]
+  },
+  {
+    "name": "analyze_hr_call",
+    "inputSchema": {
+      "properties": {
+        "transcript": {
+          "minLength": 1,
+          "type": "string"
+        }
+      },
+      "required": [
+        "transcript"
+      ],
+      "type": "object"
+    },
+    "expectedFields": [
+      [
+        "transcript",
+        "string",
+        true
+      ]
+    ]
+  },
+  {
+    "name": "detect_resume_suspicion",
+    "inputSchema": {
+      "properties": {
+        "filedata": {
+          "type": "string"
+        },
+        "filename": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "filedata",
+        "filename"
+      ],
+      "type": "object"
+    },
+    "expectedFields": [
+      [
+        "filedata",
+        "string",
+        true
+      ],
+      [
+        "filename",
+        "string",
+        true
+      ]
+    ]
+  },
+  {
+    "name": "analyze_skill_adjacency",
+    "inputSchema": {
+      "properties": {
+        "query": {
+          "minLength": 3,
+          "type": "string"
+        }
+      },
+      "required": [
+        "query"
+      ],
+      "type": "object"
+    },
+    "expectedFields": [
+      [
+        "query",
+        "string",
+        true
+      ]
+    ]
+  },
+  {
+    "name": "normalize_hr_data_with_lov",
+    "inputSchema": {
+      "properties": {
+        "input_data": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "input_data"
+      ],
+      "type": "object"
+    },
+    "expectedFields": [
+      [
+        "input_data",
+        "string",
+        true
+      ]
+    ]
+  },
+  {
+    "name": "manage_rchilli_agents",
+    "inputSchema": {
+      "properties": {
+        "action": {
+          "enum": [
+            "list",
+            "turn_on",
+            "turn_off",
+            "update_settings"
+          ],
+          "type": "string"
+        },
+        "agent_ids": {
+          "anyOf": [
+            {
+              "items": {
+                "type": "string"
+              },
+              "type": "array"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "settings": {
+          "anyOf": [
+            {
+              "additionalProperties": true,
+              "type": "object"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "confirmation_code": {
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "expectedFields": [
+      [
+        "action",
+        "options",
+        false
+      ],
+      [
+        "agent_ids",
+        "array",
+        false
+      ],
+      [
+        "settings",
+        "object",
+        false
+      ],
+      [
+        "confirmation_code",
+        "string",
+        false
+      ]
+    ]
+  }
+]

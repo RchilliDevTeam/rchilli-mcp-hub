@@ -8,7 +8,11 @@
 
 export const MCP_ENDPOINT = 'https://mcp.rchilli.ai/mcp';
 
-export const MCP_PROTOCOL_VERSION = '2025-11-26';
+export const MCP_PROTOCOL_VERSION = '2025-11-25';
+
+export const SUPPORTED_MCP_PROTOCOL_VERSIONS: readonly string[] = [
+    MCP_PROTOCOL_VERSION,
+];
 
 export const JSON_RPC_VERSION = '2.0' as const;
 

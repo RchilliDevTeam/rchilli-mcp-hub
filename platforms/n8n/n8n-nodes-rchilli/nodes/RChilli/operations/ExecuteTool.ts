@@ -1,4 +1,3 @@
-
 /**
  * RChilli MCP Hub - Execute Tool Operation
  *
@@ -7,6 +6,7 @@
  */
 
 import { jsonParse } from 'n8n-workflow';
+import { validateJsonArguments } from '../transport/McpSecurity';
 
 import type { McpClient } from '../transport/McpClient';
 
@@ -43,6 +43,7 @@ export function parseToolArguments(
 	}
 
 	if (isObject(input)) {
+		validateJsonArguments(input);
 		return input;
 	}
 
@@ -66,6 +67,7 @@ export function parseToolArguments(
 		);
 	}
 
+	validateJsonArguments(parsed);
 	return parsed;
 }
 
@@ -80,7 +82,7 @@ export async function executeTool(
 	toolName: string,
 	input: unknown,
 ): Promise<McpCallToolResult> {
-	const name = toolName.trim();
+	const name = typeof toolName === 'string' ? toolName.trim() : '';
 
 	if (!name) {
 		throw new Error(
