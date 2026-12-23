@@ -1,4 +1,3 @@
-
 /**
  * RChilli MCP Hub - HTTP Adapter Unit Tests
  *
@@ -499,4 +498,72 @@ test('Verify session header propagation', async () => {
 			MCP_PROTOCOL_VERSION,
 		);
 	}
+});
+
+test('Route MyAccount credential through transport', async () => {
+ const { context, calls } = createContext(() => ({ statusCode: 200, headers: {}, body: '{}' }));
+ await createMcpTransport(context, 'rchilliMcpOAuth2Api')(createRequest());
+ assert.equal(calls.length, 1);
+ assert.equal(calls[0].credentialType, 'rchilliMcpOAuth2Api');
+ assert.equal(calls[0].options.url, MCP_ENDPOINT);
+ assert.equal(calls[0].options.disableFollowRedirect, true);
+});
+
+test('Reject unsupported credential type before HTTP request', async () => {
+ const { context, calls } = createContext(() => ({ statusCode: 200, headers: {} }));
+ await assert.rejects(() => createMcpTransport(context, 'unsupported')(createRequest()), /Unsupported RChilli authentication credential type/);
+ assert.equal(calls.length, 0);
+});
+
+test('Route MyAccount credential through client factory', async () => {
+ const { context, calls } = createContext(mockMcpServer);
+ const client = createMcpClient(context, {}, 'rchilliMcpOAuth2Api');
+ await client.initialize();
+ await client.ping();
+ assert.equal(calls.length, 3);
+ assert.ok(calls.every(c => c.credentialType === 'rchilliMcpOAuth2Api'));
+});
+
+test('Sanitize MyAccount authentication errors', async () => {
+ const synthetic = randomBytes(32).toString('hex');
+ const { context, calls } = createContext(() => { throw new Error(synthetic); });
+ await assert.rejects(() => createMcpTransport(context, 'rchilliMcpOAuth2Api')(createRequest()), error => {
+  assert.equal(error.name, 'NodeApiError');
+  for (const value of [error.message, error.stack, String(error), JSON.stringify(error)]) assert.equal(String(value).includes(synthetic), false);
+  return true;
+ });
+ assert.equal(calls.length, 1);
+});
+
+test('Transport removes unauthorized request headers', async () => {
+ const { context, calls } = createContext(() => ({ statusCode: 200, headers: {}, body: '{}' }));
+ for (const credential of ['rchilliOAuth2Api', 'rchilliMcpOAuth2Api']) {
+  await createMcpTransport(context, credential)(createRequest({ headers: {
+   Accept: 'application/json', Authorization: 'Bearer SYNTHETIC_VALUE', Cookie: 'SYNTHETIC_VALUE', 'X-API-Key': 'SYNTHETIC_VALUE', 'Proxy-Authorization': 'SYNTHETIC_VALUE',
+  }}));
+ }
+ assert.equal(calls.length, 2);
+ for (const call of calls) assert.deepEqual(call.options.headers, { Accept: 'application/json' });
+});
+test('Transport rejects header injection before HTTP request', async () => {
+ const { context, calls } = createContext(() => ({ statusCode: 200, headers: {}, body: '{}' }));
+ await assert.rejects(() => createMcpTransport(context)(createRequest({ headers: { Accept: 'application/json\r\nX-Injected: value' } })), /Invalid MCP request header/);
+ assert.equal(calls.length, 0);
+});
+test('Ignore unsafe response header keys', () => {
+ const headers = JSON.parse('{"__proto__":"synthetic","constructor":"synthetic","prototype":"synthetic","Content-Type":"application/json"}');
+ assert.deepEqual(normalizeResponseHeaders(headers), { 'content-type': 'application/json' });
+});
+
+test('Reject duplicate session headers before normalization',()=>{
+ assert.throws(()=>normalizeResponseHeaders({'Mcp-Session-Id':'first','mcp-session-id':'second'}), /Invalid MCP session ID/);
+});
+test('Reject malformed session header types',()=>{
+ for(const value of [123,null,[],['first','second'],{}]) assert.throws(()=>normalizeResponseHeaders({'Mcp-Session-Id':value}), /Invalid MCP session ID/);
+ assert.deepEqual(normalizeResponseHeaders({'Mcp-Session-Id':['valid']}),{'mcp-session-id':['valid']});
+});
+test('Reject duplicate session headers through authenticated adapter',async()=>{
+ const {context,calls}=createContext(()=>({statusCode:200,headers:{'Mcp-Session-Id':'first','mcp-session-id':'second'},body:'{}'}));
+ await assert.rejects(()=>createMcpTransport(context)(createRequest()), /Unable to communicate with RChilli MCP Hub/);
+ assert.equal(calls.length,1);
 });

@@ -1,12 +1,17 @@
-
 /**
  * RChilli MCP Hub - Authenticated HTTP Adapter
  *
  * Connects the MCP client with n8n's OAuth2
  * authentication and HTTP request framework.
  *
- * Supports JSON and buffered SSE responses while
- * preserving MCP session headers and HTTP status codes.
+ * Supports:
+ * - MyAccount OAuth2 authentication
+ * - Client Credentials authentication
+ * - JSON and buffered SSE responses
+ * - MCP session headers and HTTP status codes
+ *
+ * Authentication credentials and tokens are managed
+ * by the n8n OAuth2 credential framework.
  */
 
 import type {
@@ -32,10 +37,30 @@ import {
 	type McpTransportConfig,
 } from './transport/McpTypes';
 
+import { sanitizeRequestHeaders, isUnsafeObjectKey } from './transport/McpSecurity';
+
 /**
- * Registered n8n credential name.
+ * Existing Client Credentials authentication.
+ *
+ * Retained as the default for backward compatibility.
  */
 export const RCHILLI_CREDENTIAL_TYPE = 'rchilliOAuth2Api';
+
+/**
+ * MyAccount OAuth2 authentication.
+ *
+ * Supports automatic OAuth client registration
+ * and browser-based account authorization.
+ */
+export const RCHILLI_MYACCOUNT_CREDENTIAL_TYPE =
+	'rchilliMcpOAuth2Api';
+
+/**
+ * Supported RChilli authentication credential types.
+ */
+export type RChilliCredentialType =
+	| typeof RCHILLI_CREDENTIAL_TYPE
+	| typeof RCHILLI_MYACCOUNT_CREDENTIAL_TYPE;
 
 /**
  * Supported n8n execution contexts.
@@ -69,8 +94,18 @@ export function normalizeResponseHeaders(
 		return normalized;
 	}
 
+	let sessionHeaderSeen = false;
 	for (const [name, value] of Object.entries(headers)) {
 		const key = name.toLowerCase();
+        if (key === 'mcp-session-id') {
+            if (sessionHeaderSeen) throw new Error('Invalid MCP session ID.');
+            sessionHeaderSeen = true;
+            if (typeof value !== 'string' && !(Array.isArray(value) && value.length === 1 && typeof value[0] === 'string')) throw new Error('Invalid MCP session ID.');
+        }
+
+		if (isUnsafeObjectKey(key)) {
+			continue;
+		}
 
 		if (typeof value === 'string') {
 			normalized[key] = value;
@@ -118,11 +153,18 @@ export function normalizeHttpResponse(
 /**
  * Creates an authenticated MCP HTTP transport.
  *
+ * Supports both MyAccount OAuth2 and Client Credentials.
+ *
  * Authorization headers and access tokens are managed
  * by the n8n OAuth2 credential framework.
+ *
+ * Existing Client Credentials authentication remains
+ * the default for backward compatibility.
  */
 export function createMcpTransport(
 	context: RChilliExecutionContext,
+	credentialType: RChilliCredentialType =
+		RCHILLI_CREDENTIAL_TYPE,
 ): McpHttpTransport {
 	return async (
 		request: McpRequestOptions,
@@ -136,12 +178,22 @@ export function createMcpTransport(
 			);
 		}
 
+		// Restrict authentication to supported
+		// RChilli credential types.
+		if (
+			credentialType !== RCHILLI_CREDENTIAL_TYPE &&
+			credentialType !== RCHILLI_MYACCOUNT_CREDENTIAL_TYPE
+		) {
+			throw new NodeOperationError(
+				context.getNode(),
+				'Unsupported RChilli authentication credential type.',
+			);
+		}
+
 		const options: IHttpRequestOptions = {
 			method: request.method,
 			url: request.url,
-			headers: {
-				...request.headers,
-			},
+			headers: sanitizeRequestHeaders(request.headers),
 			timeout: request.timeout,
 			returnFullResponse: true,
 			ignoreHttpStatusErrors: true,
@@ -155,10 +207,12 @@ export function createMcpTransport(
 		}
 
 		try {
+			// Delegate authentication and token management
+			// to n8n's OAuth2 credential framework.
 			const response: unknown =
 				await context.helpers.httpRequestWithAuthentication.call(
 					context,
-					RCHILLI_CREDENTIAL_TYPE,
+					credentialType,
 					options,
 				);
 
@@ -187,14 +241,21 @@ export function createMcpTransport(
  * Creates an authenticated MCP client for the
  * current n8n execution context.
  *
+ * Supports both registered RChilli credential types.
+ *
  * Each client maintains its own MCP session.
+ *
+ * The MCP endpoint is fixed to prevent credentials
+ * from being transmitted to unauthorized endpoints.
  */
 export function createMcpClient(
 	context: RChilliExecutionContext,
 	config: Partial<McpTransportConfig> = {},
+	credentialType: RChilliCredentialType =
+		RCHILLI_CREDENTIAL_TYPE,
 ): McpClient {
 	return new McpClient(
-		createMcpTransport(context),
+		createMcpTransport(context, credentialType),
 		{
 			...config,
 			endpoint: MCP_ENDPOINT,

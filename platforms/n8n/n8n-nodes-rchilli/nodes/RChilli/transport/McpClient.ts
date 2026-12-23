@@ -1,4 +1,3 @@
-
 /**
  * RChilli MCP Hub - MCP Client
  *
@@ -12,6 +11,7 @@
 import {
 	MCP_ENDPOINT,
 	MCP_PROTOCOL_VERSION,
+	SUPPORTED_MCP_PROTOCOL_VERSIONS,
 	JSON_RPC_VERSION,
 	MCP_METHODS,
 	type JsonObject,
@@ -31,7 +31,6 @@ import {
 
 import {
 	McpProtocolError,
-	getResponseHeader,
 	parseMcpResponse,
 } from './McpResponseParser';
 
@@ -143,6 +142,29 @@ function isCallToolResult(
 			isObject(value.structuredContent)
 		)
 	);
+}
+
+/**
+ * Accept only a single non-empty session ID containing visible ASCII.
+ * Never include the supplied value in an exception.
+ */
+function readSessionId(headers: McpHttpResponse['headers']): string | undefined {
+	const entries = Object.entries(headers).filter(
+		([name]) => name.toLowerCase() === 'mcp-session-id',
+	);
+	if (entries.length === 0) return undefined;
+	const value = entries[0][1];
+	const sessionId = Array.isArray(value) && value.length === 1 ? value[0] : value;
+	if (entries.length !== 1 || typeof sessionId !== 'string' || sessionId.length === 0) {
+		throw new McpProtocolError('Invalid MCP session ID.');
+	}
+	for (let index = 0; index < sessionId.length; index++) {
+		const code = sessionId.charCodeAt(index);
+		if (code < 33 || code > 126 || code === 44) {
+			throw new McpProtocolError('Invalid MCP session ID.');
+		}
+	}
+	return sessionId;
 }
 
 /**
@@ -295,12 +317,9 @@ export class McpClient {
 		const result = parseMcpResponse(response, id);
 
 		if (method === MCP_METHODS.INITIALIZE) {
-			const sessionId = getResponseHeader(
-				response.headers,
-				'Mcp-Session-Id',
-			);
+			const sessionId = readSessionId(response.headers);
 
-			if (sessionId) {
+			if (sessionId !== undefined) {
 				this.session.sessionId = sessionId;
 			}
 		}
@@ -367,19 +386,36 @@ export class McpClient {
 		}
 
 		if (
-			result.protocolVersion !== MCP_PROTOCOL_VERSION
+			!SUPPORTED_MCP_PROTOCOL_VERSIONS.includes(
+				result.protocolVersion,
+			)
 		) {
 			throw new McpProtocolError(
-				`Unsupported MCP protocol version: ${result.protocolVersion}.`,
+				'Unsupported MCP protocol version.',
 			);
 		}
 
 		this.session.protocolVersion =
 			result.protocolVersion;
 
-		await this.sendNotification(
-			MCP_METHODS.INITIALIZED,
-		);
+		let notificationSucceeded = false;
+		try {
+			await this.sendNotification(MCP_METHODS.INITIALIZED);
+			notificationSucceeded = true;
+		} finally {
+			if (!notificationSucceeded && this.session.sessionId) {
+				try {
+					await this.transport({
+						method: 'DELETE',
+						url: this.config.endpoint,
+						headers: this.buildHeaders(),
+						timeout: this.config.timeoutMs,
+					});
+				} catch {
+					// Best-effort cleanup must not mask the original failure.
+				}
+			}
+		}
 
 		this.session.initialized = true;
 		this.initializeResult = result;
