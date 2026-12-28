@@ -1,32 +1,20 @@
-\# RChilli MCP
-
-
+# RChilli MCP
 
 Official RChilli Model Context Protocol (MCP) SDK for integrating AI-powered recruitment, talent intelligence, resume parsing, candidate matching, and skill analysis into JavaScript and TypeScript applications.
 
+## Requirements
 
+- Node.js 24 or later.
 
-\## Requirements
+- An authorized RChilli account.
 
+- Internet connectivity.
 
+- A local browser for interactive MyAccount authentication.
 
-\- Node.js 24 or later.
+## Installation
 
-\- An authorized RChilli account.
-
-\- Internet connectivity.
-
-\- A local browser for interactive MyAccount authentication.
-
-
-
-\## Installation
-
-
-
-Once publicly available:
-
-
+Once publicly available, install the RChilli MCP SDK from the npm registry:
 
 ```bash
 
@@ -34,23 +22,13 @@ npm install rchilli-mcp
 
 ```
 
-
-
-\## MCP Endpoint
-
-
+## MCP Endpoint
 
 `https://mcp.rchilli.ai/mcp`
 
-
-
 The SDK manages communication with the RChilli MCP server using Streamable HTTP.
 
-
-
-\## Authentication
-
-
+## Authentication
 
 | Method | Recommended Usage |
 
@@ -64,79 +42,57 @@ The SDK manages communication with the RChilli MCP server using Streamable HTTP.
 
 | Access Token Provider | Applications managing their own token lifecycle |
 
-
-
 MyAccount authentication uses OAuth Authorization Code with PKCE S256. Only one authentication method should be configured per client.
 
-
-
-\## Quick Start
-
-
+## Quick Start
 
 ```javascript
 
 import { createMyAccountClient } from "rchilli-mcp";
 
-
-
 const client = await createMyAccountClient();
-
-
 
 try {
 
-&#x20;   await client.connect();
+    await client.connect();
 
-&#x20;   console.log(await client.listTools());
+    console.log(await client.listTools());
 
 } finally {
 
-&#x20;   await client.close();
+    await client.close();
 
 }
 
 ```
 
-
-
-\## Supported Capabilities
-
-
+## Supported Capabilities
 
 RChilli MCP provides access to 34 tools at the time of initial SDK validation, covering:
 
+- Resume and job description parsing.
 
+- Resume redaction and document conversion.
 
-\- Resume and job description parsing.
+- Candidate search, matching, and screening.
 
-\- Resume redaction and document conversion.
+- Skill mapping and taxonomy lookup.
 
-\- Candidate search, matching, and screening.
+- Job description and interview question generation.
 
-\- Skill mapping and taxonomy lookup.
+- Skill gap analysis and learning path recommendations.
 
-\- Job description and interview question generation.
+- Candidate data normalization.
 
-\- Skill gap analysis and learning path recommendations.
+- Resume suspicion and bias detection.
 
-\- Candidate data normalization.
+- HR call analysis.
 
-\- Resume suspicion and bias detection.
-
-\- HR call analysis.
-
-\- AI agent management.
-
-
+- AI agent management.
 
 Tool availability depends on account permissions and server configuration. Use dynamic tool discovery to retrieve the current catalog and input schemas.
 
-
-
-\## SDK Methods
-
-
+## SDK Methods
 
 | Method | Description |
 
@@ -158,41 +114,29 @@ Tool availability depends on account permissions and server configuration. Use d
 
 | `close()` | Close the connection |
 
+## Features
 
+- JavaScript and TypeScript support.
 
-\## Features
+- Dynamic tool discovery and schema retrieval.
 
+- Configurable request and login timeouts.
 
+- Structured MCP responses.
 
-\- JavaScript and TypeScript support.
+- Session lifecycle management.
 
-\- Dynamic tool discovery and schema retrieval.
+- OAuth authentication with PKCE S256 for interactive MyAccount login.
 
-\- Configurable request and login timeouts.
+- Request validation and sanitized error handling.
 
-\- Structured MCP responses.
+- Credential and token handling in memory.
 
-\- Session lifecycle management.
-
-\- Secure OAuth authentication.
-
-\- Request validation and sanitized error handling.
-
-\- Credential and token handling in memory.
-
-
-
-\## Platform Compatibility
-
-
+## Platform Compatibility
 
 The SDK is designed for compatible Node.js applications, AI agents, automation workflows, backend services, and enterprise HR integrations.
 
-
-
 Dedicated platform integrations are maintained separately.
-
-
 
 | Integration | Package |
 
@@ -204,11 +148,7 @@ Dedicated platform integrations are maintained separately.
 
 | OpenClaw | `@rchillidevteam/openclaw-rchilli-mcp` |
 
-
-
-\## Development and Testing
-
-
+## Development and Testing
 
 ```bash
 
@@ -222,11 +162,7 @@ npm audit
 
 ```
 
-
-
-Initial SDK validation results:
-
-
+SDK release validation results:
 
 | Metric | Result |
 
@@ -234,54 +170,44 @@ Initial SDK validation results:
 
 | Automated tests passed | 103/103 |
 
-| Line coverage | 94.74% |
+| Line coverage | 94.69% |
 
 | Branch coverage | 91.81% |
 
 | Function coverage | 98.21% |
 
-| Reported dependency vulnerabilities | 0 |
+| Reported production dependency vulnerabilities | 0 |
 
 | Production tool discovery | 34/34 |
 
+## Limitations
 
+- Browser-only JavaScript environments are not supported.
 
-\## Limitations
+- Automatic MyAccount token refresh and persistent login are not currently supported.
 
+- Live Client Credentials and Access Token verification remain pending.
 
+- Tool execution is subject to account permissions, subscription, and applicable credits.
 
-\- Browser-only JavaScript environments are not supported.
+## Resources
 
-\- Automatic MyAccount token refresh and persistent login are not currently supported.
+- [RChilli Website](https://www.rchilli.com)
 
-\- Live Client Credentials and Access Token verification remain pending.
+- [MyAccount](https://myaccount.rchilli.com/account/login)
 
-\- Tool execution is subject to account permissions, subscription, and applicable credits.
+- [Documentation](https://docs.rchilli.com)
 
+- [Support](https://help.rchilli.com/hc/en-us)
 
+- [GitHub Repository](https://github.com/RchilliDevTeam/rchilli-mcp-hub)
 
-\## Resources
+## License
 
+Copyright (c) 2026 RChilli Inc. All Rights Reserved.
 
+The RChilli MCP SDK is proprietary software distributed under the terms described in the [LICENSE](./LICENSE) file.
 
-\- \[RChilli Website](https://www.rchilli.com)
+Installation and use are subject to applicable RChilli licensing terms, service agreements and account authorization.
 
-\- \[MyAccount](https://myaccount.rchilli.com/account/login)
-
-\- \[Documentation](https://docs.rchilli.com)
-
-\- \[Support](https://help.rchilli.com/hc/en-us)
-
-\- \[GitHub Repository](https://github.com/RchilliDevTeam/rchilli-mcp-hub)
-
-
-
-\## License
-
-
-
-Copyright © 2026 RChilli Inc. All rights reserved.
-
-
-
-Public distribution is subject to applicable RChilli licensing approval and service terms.
+Public availability through npm does not constitute an open-source license grant.
