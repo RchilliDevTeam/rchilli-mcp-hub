@@ -1,7 +1,14 @@
+
 name: RChilli MCP SDK - Validate and Package
 
 on:
   workflow_dispatch:
+    inputs:
+      stage_release:
+        description: 'Stage SDK package for npm release approval'
+        required: true
+        type: boolean
+        default: false
 
   pull_request:
     paths:
@@ -22,7 +29,7 @@ jobs:
   validate:
     name: Validate RChilli MCP SDK
     runs-on: ubuntu-latest
-    timeout-minutes: 15
+    timeout-minutes: 20
 
     defaults:
       run:
@@ -50,24 +57,131 @@ jobs:
       - name: Automated tests and coverage
         run: npm run test:coverage
 
-      - name: Security audit
-        run: npm audit --audit-level=high
+      - name: Dependency security audit
+        run: npm audit --audit-level=low
+
+      - name: Production dependency security audit
+        run: npm audit --omit=dev --audit-level=low
+
+      - name: Generate production SBOM
+        run: npm sbom --omit=dev --sbom-format=cyclonedx > SBOM.cdx.json
 
       - name: Package dry run
-        run: npm pack --dry-run
+        run: npm pack --dry-run --ignore-scripts
 
       - name: Generate npm package
         run: npm pack --ignore-scripts
+
+      - name: Validate package contents
+        shell: bash
+        run: |
+          set -euo pipefail
+
+          PACKAGE="$(find . -maxdepth 1 -name 'rchilli-mcp-*.tgz' -print -quit)"
+
+          test -n "$PACKAGE"
+
+          tar -tzf "$PACKAGE" > PACKAGE_CONTENTS.txt
+
+          cat PACKAGE_CONTENTS.txt
+
+          for FILE in \
+            package/LICENSE \
+            package/README.md \
+            package/CHANGELOG.md \
+            package/package.json \
+            package/dist/index.js \
+            package/dist/index.d.ts
+          do
+            grep -Fxq "$FILE" PACKAGE_CONTENTS.txt
+          done
+
+          if grep -Ev '^(package/(LICENSE|README\.md|CHANGELOG\.md|package\.json)|package/dist/[A-Za-z0-9_-]+(\.js|\.d\.ts))$' PACKAGE_CONTENTS.txt; then
+            echo "Unexpected package content detected."
+            exit 1
+          fi
+
+          echo "Package content validation passed."
 
       - name: Generate package checksum
         run: sha256sum rchilli-mcp-*.tgz > SHA256SUMS
 
       - name: Upload validated package
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v6
         with:
           name: rchilli-mcp-release
           path: |
             packages/rchilli-mcp/rchilli-mcp-*.tgz
             packages/rchilli-mcp/SHA256SUMS
+            packages/rchilli-mcp/SBOM.cdx.json
+            packages/rchilli-mcp/PACKAGE_CONTENTS.txt
           retention-days: 7
           if-no-files-found: error
+
+  stage:
+    name: Stage RChilli MCP SDK Release
+    needs: validate
+    if: ${{ github.event_name == 'workflow_dispatch' && inputs.stage_release == true && github.ref == 'refs/heads/main' }}
+
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+
+    environment: npm-production
+
+    permissions:
+      contents: read
+      id-token: write
+
+    concurrency:
+      group: rchilli-mcp-sdk-npm-release
+      cancel-in-progress: false
+
+    steps:
+      - name: Setup Node.js
+        uses: actions/setup-node@v6
+        with:
+          node-version: '24.24.0'
+          registry-url: 'https://registry.npmjs.org'
+          package-manager-cache: false
+
+      - name: Setup npm
+        run: npm install --global npm@11.21.3
+
+      - name: Download validated package
+        uses: actions/download-artifact@v4
+        with:
+          name: rchilli-mcp-release
+          path: release
+
+      - name: Verify package checksum
+        working-directory: release
+        run: sha256sum --check SHA256SUMS
+
+      - name: Verify publication configuration
+        working-directory: release
+        shell: bash
+        run: |
+          set -euo pipefail
+
+          tar -xOzf rchilli-mcp-*.tgz package/package.json > manifest.json
+
+          node -e '
+            const p = require("./manifest.json");
+
+            if (
+              p.name !== "rchilli-mcp" ||
+              p.private !== false ||
+              p.license !== "SEE LICENSE IN LICENSE" ||
+              p.publishConfig?.access !== "public" ||
+              p.publishConfig?.registry !== "https://registry.npmjs.org/"
+            ) {
+              console.error("Invalid publication configuration.");
+              process.exit(1);
+            }
+
+            console.log("Publication configuration verified.");
+          '
+
+      - name: Stage package with provenance
+        working-directory: release
+        run: npm stage publish ./rchilli-mcp-*.tgz --access public --provenance --ignore-scripts

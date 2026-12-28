@@ -1,0 +1,67 @@
+RChilli MCP SDK - Proprietary Software License
+
+Copyright (c) 2026 RChilli Inc. All Rights Reserved.
+
+1. Scope
+
+This license applies to the RChilli MCP SDK ("SDK"), including its client implementation, compiled code, type definitions, documentation and examples, except for third-party components governed by their respective licenses.
+
+2. Permitted Use
+
+Subject to compliance with this license and applicable RChilli service agreements, RChilli grants authorized users a limited, non-exclusive, non-transferable license to:
+
+- Download, install and use the SDK.
+- Integrate the SDK into applications, automation workflows and AI-powered solutions that connect to authorized RChilli services.
+- Use the SDK for development, testing and authorized commercial integrations.
+- Make copies reasonably necessary for permitted use.
+
+3. Restrictions
+
+Except where expressly authorized in writing by RChilli or permitted by applicable law, users may not:
+
+- Sell, sublicense or independently redistribute the SDK.
+- Modify or republish the SDK as a separate software product.
+- Use the SDK to reproduce or develop a competing RChilli service.
+- Reverse-engineer the proprietary RChilli service implementation.
+- Circumvent authentication, authorization, usage limits or other security controls.
+- Remove copyright, ownership or licensing notices.
+
+4. Intellectual Property
+
+The SDK and associated RChilli intellectual property remain the property of RChilli Inc.
+
+Public availability of the SDK through a package registry does not constitute a transfer of ownership or an open-source license grant.
+
+5. Service Access
+
+Installation of the SDK does not grant access to RChilli services.
+
+Access requires valid authentication credentials, appropriate authorization and compliance with applicable RChilli service agreements, usage limits and subscription requirements.
+
+6. Security and Data Protection
+
+Users are responsible for securely managing authentication credentials, protecting personal data and ensuring that their integrations comply with applicable privacy and data protection requirements.
+
+7. Third-Party Components
+
+Third-party dependencies remain subject to their respective licenses. Nothing in this license restricts rights independently granted under those licenses.
+
+8. Disclaimer of Warranty
+
+To the extent permitted by applicable law, the SDK is provided "AS IS" and "AS AVAILABLE", without warranties of any kind, whether express or implied, except as expressly provided under an applicable written agreement with RChilli.
+
+9. Limitation of Liability
+
+To the extent permitted by applicable law, RChilli shall not be liable for indirect, incidental, special or consequential damages arising from the use of or inability to use the SDK, except as otherwise provided under an applicable written agreement.
+
+10. Termination
+
+The license granted herein may terminate upon material violation of its terms, subject to applicable law and any governing written agreement.
+
+11. Licensing and Support
+
+For licensing permissions, commercial redistribution requests or support, contact:
+
+RChilli Inc.
+Email: support@rchilli.com
+Website: https://www.rchilli.com

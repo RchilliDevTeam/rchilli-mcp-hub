@@ -27,7 +27,7 @@
     "automation",
     "recruitment-ai"
   ],
-  "license": "UNLICENSED",
+  "license": "SEE LICENSE IN LICENSE",
   "type": "module",
   "types": "./dist/index.d.ts",
   "homepage": "https://www.rchilli.com",
@@ -68,5 +68,9 @@
     "README.md",
     "LICENSE",
     "CHANGELOG.md"
-  ]
+  ],
+  "publishConfig": {
+    "access": "public",
+    "registry": "https://registry.npmjs.org/"
+  }
 }
