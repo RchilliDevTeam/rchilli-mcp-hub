@@ -1,0 +1,73 @@
+name: RChilli MCP SDK - Validate and Package
+
+on:
+  workflow_dispatch:
+
+  pull_request:
+    paths:
+      - 'packages/rchilli-mcp/**'
+      - '.github/workflows/publish-rchilli-mcp.yml'
+
+  push:
+    branches:
+      - main
+    paths:
+      - 'packages/rchilli-mcp/**'
+      - '.github/workflows/publish-rchilli-mcp.yml'
+
+permissions:
+  contents: read
+
+jobs:
+  validate:
+    name: Validate RChilli MCP SDK
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+
+    defaults:
+      run:
+        working-directory: packages/rchilli-mcp
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v6
+        with:
+          node-version: '24.24.0'
+          cache: npm
+          cache-dependency-path: packages/rchilli-mcp/package-lock.json
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: TypeScript validation
+        run: npm run typecheck
+
+      - name: Automated tests and coverage
+        run: npm run test:coverage
+
+      - name: Security audit
+        run: npm audit --audit-level=high
+
+      - name: Package dry run
+        run: npm pack --dry-run
+
+      - name: Generate npm package
+        run: npm pack --ignore-scripts
+
+      - name: Generate package checksum
+        run: sha256sum rchilli-mcp-*.tgz > SHA256SUMS
+
+      - name: Upload validated package
+        uses: actions/upload-artifact@v4
+        with:
+          name: rchilli-mcp-release
+          path: |
+            packages/rchilli-mcp/rchilli-mcp-*.tgz
+            packages/rchilli-mcp/SHA256SUMS
+          retention-days: 7
+          if-no-files-found: error
