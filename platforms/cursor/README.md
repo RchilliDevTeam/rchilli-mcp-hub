@@ -1,7 +1,7 @@
 <div align="center">
   <img src="../../RChilli_Logo_JPG.jpg" alt="RChilli Logo" width="220" />
 
-  <h1>RChilli MCP Hub for Cursor</h1>
+  <h1>RChilli MCP for Cursor</h1>
 
   <p><strong>Connect Cursor to RChilli's HR Intelligence tools</strong></p>
 </div>
@@ -10,11 +10,11 @@
 
 ## Overview
 
-RChilli MCP Hub is a remote MCP server over **Streamable HTTP** with **OAuth 2.1** authentication, configurable in Cursor's `mcp.json`.
+RChilli MCP is a remote MCP server over **Streamable HTTP** with **OAuth 2.1** authentication, configurable in Cursor's `mcp.json`.
 
 - **MCP Endpoint:** `https://mcp.rchilli.ai/mcp`
 - **Transport:** Streamable HTTP
-- **MCP Spec:** 2025-11-26
+- **MCP Spec:** 2025-11-25
 - **Auth:** OAuth 2.1 Authorization Code + PKCE (S256)
 
 See the [root README](../../README.md) for the full tool catalog, response format, and FAQ.
@@ -23,7 +23,7 @@ See the [root README](../../README.md) for the full tool catalog, response forma
 
 ## Configure in Cursor
 
-Add RChilli MCP Hub as a remote server in `.cursor/mcp.json` (project) or your global `mcp.json`:
+Add RChilli MCP as a remote server in `.cursor/mcp.json` (project) or your global `mcp.json`:
 
 ```json
 {
@@ -65,5 +65,5 @@ Access tokens refresh silently every hour; sessions stay active for 30 days via 
 ---
 
 <div align="center">
-  <sub>Part of <a href="../../README.md">RChilli MCP Hub</a> &nbsp;·&nbsp; <a href="https://mcp.rchilli.ai">mcp.rchilli.ai</a></sub>
+  <sub>Part of <a href="../../README.md">RChilli MCP</a> &nbsp;·&nbsp; <a href="https://mcp.rchilli.ai">mcp.rchilli.ai</a></sub>
 </div>

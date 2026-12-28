@@ -1,20 +1,20 @@
 <div align="center">
   <img src="../../RChilli_Logo_JPG.jpg" alt="RChilli Logo" width="220" />
 
-  <h1>RChilli MCP Hub on the Official MCP Registry</h1>
+  <h1>RChilli MCP on the Official MCP Registry</h1>
 
-  <p><strong>Publishing RChilli MCP Hub to registry.modelcontextprotocol.io</strong></p>
+  <p><strong>Publishing RChilli MCP to registry.modelcontextprotocol.io</strong></p>
 </div>
 
 ---
 
 ## Overview
 
-The [Official MCP Registry](https://github.com/modelcontextprotocol/registry) is a community-driven registry service for Model Context Protocol servers. RChilli MCP Hub is a **remote** MCP server, so it is published with a `remotes` entry rather than an installable package.
+The [Official MCP Registry](https://github.com/modelcontextprotocol/registry) is a community-driven registry service for Model Context Protocol servers. RChilli MCP is a **remote** MCP server, so it is published with a `remotes` entry rather than an installable package.
 
 - **MCP Endpoint:** `https://mcp.rchilli.ai/mcp`
 - **Transport:** Streamable HTTP
-- **MCP Spec:** 2025-11-26
+- **MCP Spec:** 2025-11-25
 - **Auth:** OAuth 2.1 Authorization Code + PKCE (S256), or OAuth 2.0 `client_credentials`
 
 See the [root README](../../README.md) for the full tool catalog, response format, and FAQ.
@@ -29,7 +29,7 @@ The publication descriptor lives at [`server.json`](../../server.json) in the re
 {
   "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
   "name": "io.github.rchillidevteam/rchilli-mcp-hub",
-  "title": "RChilli MCP Hub",
+  "title": "RChilli MCP",
   "description": "RChilli HR Intelligence MCP — parse resumes and job descriptions, match candidates, enrich skills with ONet/ESCO taxonomy, redact bias fields, and convert documents through any MCP-enabled AI assistant.",
   "websiteUrl": "https://mcp.rchilli.ai",
   "repository": {
@@ -48,7 +48,7 @@ The publication descriptor lives at [`server.json`](../../server.json) in the re
 
 ### Why `remotes` and not `packages`
 
-RChilli MCP Hub is a hosted, OAuth-protected service at `mcp.rchilli.ai` — there is no installable npm/PyPI/NuGet/OCI package to run locally. The [official registry requirements](https://github.com/modelcontextprotocol/registry/blob/main/docs/reference/server-json/official-registry-requirements.md) allow a server entry to provide a `remotes` endpoint instead of `packages`, provided at least one of `packages`, `remotes`, or an HTTPS `websiteUrl` is present. This entry provides both `remotes` and `websiteUrl`.
+RChilli MCP is a hosted, OAuth-protected service at `mcp.rchilli.ai` — there is no installable npm/PyPI/NuGet/OCI package to run locally. The [official registry requirements](https://github.com/modelcontextprotocol/registry/blob/main/docs/reference/server-json/official-registry-requirements.md) allow a server entry to provide a `remotes` endpoint instead of `packages`, provided at least one of `packages`, `remotes`, or an HTTPS `websiteUrl` is present. This entry provides both `remotes` and `websiteUrl`.
 
 ### Namespace
 
@@ -81,5 +81,5 @@ The server name `io.github.rchillidevteam/rchilli-mcp-hub` uses the `io.github.<
 ---
 
 <div align="center">
-  <sub>Part of <a href="../../README.md">RChilli MCP Hub</a> &nbsp;·&nbsp; <a href="https://mcp.rchilli.ai">mcp.rchilli.ai</a></sub>
+  <sub>Part of <a href="../../README.md">RChilli MCP</a> &nbsp;·&nbsp; <a href="https://mcp.rchilli.ai">mcp.rchilli.ai</a></sub>
 </div>

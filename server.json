@@ -1,8 +1,8 @@
 {
   "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
   "name": "io.github.rchillidevteam/rchilli-mcp-hub",
-  "title": "RChilli MCP Hub",
-  "description": "RChilli HR Intelligence MCP — parse resumes and job descriptions, match candidates, enrich skills with ONet/ESCO taxonomy, redact bias fields, and convert documents through any MCP-enabled AI assistant.",
+  "title": "RChilli MCP",
+  "description": "AI-powered recruitment and talent intelligence through the Model Context Protocol.",
   "websiteUrl": "https://mcp.rchilli.ai",
   "repository": {
     "url": "https://github.com/RchilliDevTeam/rchilli-mcp-hub",
@@ -17,15 +17,22 @@
   ],
   "_meta": {
     "io.modelcontextprotocol.registry/publisher-provided": {
-      "categories": ["HR Technology", "AI & Machine Learning", "Productivity"],
-      "mcpSpec": "2025-11-26",
+      "categories": [
+        "HR Technology",
+        "AI & Machine Learning",
+        "Productivity"
+      ],
+      "mcpSpec": "2025-11-25",
       "auth": {
         "type": "oauth2",
-        "grantTypes": ["authorization_code", "client_credentials"],
+        "grantTypes": [
+          "authorization_code",
+          "client_credentials"
+        ],
         "pkce": true,
         "discovery": "https://mcp.rchilli.ai/.well-known/oauth-authorization-server"
       },
-      "toolsCount": 33,
+      "toolsCount": 34,
       "support": "support@rchilli.com",
       "documentation": "https://docs.rchilli.com/kc/index.html"
     }

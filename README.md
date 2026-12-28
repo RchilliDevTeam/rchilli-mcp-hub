@@ -1,341 +1,188 @@
-
 <div align="center">
   <img src="RChilli_Logo_JPG.jpg" alt="RChilli Logo" width="280" />
-
-  <h1>RChilli MCP Hub</h1>
-
-  <p><strong>The HR Intelligence Layer for AI Agents</strong></p>
-
-  <p>
-    Connect AI agents to RChilli's enterprise-grade HR APIs with zero boilerplate.<br/>
-    Parse resumes, analyse job descriptions, match candidates, enrich skills,<br/>
-    redact bias fields, and convert documents — all through a single MCP server.
-  </p>
-
-  <p>
-    MCP Spec: 2025-11-26 &nbsp;|&nbsp;
-    OAuth 2.1 &nbsp;|&nbsp;
-    Streamable HTTP
-  </p>
-
-  <p>
-    <strong>MCP Endpoint:</strong>
-    <code>https://mcp.rchilli.ai/mcp</code>
-  </p>
+  <h1>RChilli MCP</h1>
+  <p><strong>HR Intelligence for AI Agents, Applications and Automation</strong></p>
+  <p>34 MCP Tools &nbsp;|&nbsp; OAuth &nbsp;|&nbsp; Streamable HTTP</p>
+  <p><strong>MCP Endpoint:</strong> <code>https://mcp.rchilli.ai/mcp</code></p>
 </div>
 
----
+## Overview
 
-## What is RChilli MCP Hub?
+RChilli MCP connects AI assistants, automation platforms and developer applications to RChilli's recruitment and talent intelligence capabilities through the Model Context Protocol (MCP).
 
-RChilli MCP Hub is a production-grade MCP server that exposes RChilli's full HR data intelligence platform through AI-callable tools across multiple categories.
+It provides a common interface for resume parsing, job description analysis, candidate matching, skills taxonomy, document processing and AI-powered recruitment workflows.
 
-Built on **15+ years of HR data intelligence**, it is trusted by ATS vendors,
-HR technology platforms, staffing agencies, and enterprise recruiting teams
-worldwide. Every tool returns a consistent, structured JSON response — no raw
-exceptions, no inconsistent formats.
+## Connection Details
 
----
+| Configuration | Value |
+| --- | --- |
+| MCP endpoint | `https://mcp.rchilli.ai/mcp` |
+| Transport | Streamable HTTP |
+| MCP protocol version | `2025-11-25` |
+| Authentication | OAuth Authorization Code with PKCE (S256), Client Credentials |
+| Available tools | 34 |
 
-## ✨ Key Features
+## Key Capabilities
 
-1. **Zero boilerplate** — One endpoint, one OAuth login, seamless access to RChilli MCP tools
-2. **OAuth 2.1 + PKCE** — No API keys to copy or paste; fully automatic auth flow
-3. **200+ resume fields** — Name, contact, skills, experience, education, certifications, and taxonomy-enriched job profiles
-4. **ONet / ESCO taxonomy** — 10,000+ curated skills and job profiles with canonical mappings
-5. **Explainable matching** — Field-level evidence for every candidate-to-job score
-6. **Bias redaction** — PII and bias field removal for fair-hiring workflows
-7. **Document conversion** — PDF, DOCX, RTF, HTML — convert in any direction
-8. **Auto-injected credentials** — `userkey` and `subuserid` injected from token; never pass them manually
-9. **Consistent response envelope** — Every tool returns `{ success, data, meta }` with trace ID and latency
+- **Resume and JD parsing:** Extract structured candidate and job information.
+- **Search and matching:** Discover relevant candidates and evaluate candidate-to-job fit.
+- **Skills intelligence:** Standardize skills, map job roles and identify skill gaps.
+- **Recruitment AI agents:** Generate job descriptions, interview questions and learning recommendations.
+- **Document processing:** Redact selected personal information, convert documents and apply resume templates.
+- **Agent management:** Manage authorized RChilli AI agents and their settings.
+
+## Authentication
+
+RChilli MCP supports interactive MyAccount authentication through OAuth Authorization Code with PKCE (S256), and the Client Credentials grant for server-to-server integrations.
+
+| Method | Intended use |
+| --- | --- |
+| MyAccount login | Interactive AI assistants and applications |
+| Client ID and Client Secret | Backend services and automated workflows |
+| Access Token | Applications with an existing valid bearer token |
+
+Authentication setup, token refresh and session lifetime depend on the client implementation and server configuration. Use a valid RChilli account with appropriate access and available credits where applicable.
+
+OAuth discovery: [Authorization server metadata](https://mcp.rchilli.ai/.well-known/oauth-authorization-server).
+
+## Developer SDK and Packages
+
+| Package | Purpose | Status |
+| --- | --- | --- |
+| `rchilli-mcp` | Universal JavaScript and TypeScript SDK for Node.js 24+ | Pre-release |
+| [`n8n-nodes-rchilli`](https://www.npmjs.com/package/n8n-nodes-rchilli) | Dedicated n8n community node | Published on npm |
+| `@rchillidevteam/openclaw-rchilli-mcp` | Dedicated OpenClaw plugin | See integration guide |
 
----
+The universal SDK supports dynamic tool discovery, schema retrieval, tool execution, session management and multiple authentication methods.
 
-## 🎯 Use Cases
+See the [RChilli MCP SDK documentation](./packages/rchilli-mcp/README.md) for installation and usage. The SDK is currently available for internal testing and is not yet publicly released on npm.
 
-1. **Resume screening** — Parse and structure resumes for AI-powered shortlisting
-2. **Job description analysis** — Extract required skills, experience range, and qualifications from any JD
-3. **Candidate-to-job matching** — One-to-one fit scoring with field-level evidence, no indexing required
-4. **Talent pool search** — Keyword and semantic search across your indexed resume database
-5. **Skill gap analysis** — Identify what a candidate is missing for a specific role
-6. **Bias-free hiring** — Redact names, photos, gender, and age before sharing with hiring managers
-7. **Taxonomy enrichment** — Look up and autocomplete 10,000+ standardized skills and job titles
-8. **Document standardization** — Convert and reformat candidate documents into consistent templates
+## Platform Integrations
 
----
+Use the appropriate setup guide for your platform. Direct MCP connections require compatible transport and authentication support.
 
-## 🔐 Authentication
+| Platform | Integration guide |
+| --- | --- |
+| Claude | [Setup guide](./platforms/claude/README.md) |
+| Cursor | [Setup guide](./platforms/cursor/README.md) |
+| Google Gemini | [Setup guide](./platforms/gemini/README.md) |
+| GitHub Copilot | [Setup guide](./platforms/github-copilot/README.md) |
+| Make | [Setup guide](./platforms/make/README.md) |
+| MCP Registry | [Setup guide](./platforms/mcp-registry/README.md) |
+| Microsoft Copilot | [Setup guide](./platforms/microsoft-copilot/README.md) |
+| Muse AI | [Setup guide](./platforms/museai/README.md) |
+| n8n | [Setup guide](./platforms/n8n/README.md) |
+| OpenAI | [Setup guide](./platforms/openai/README.md) |
+| OpenClaw | [Setup guide](./platforms/openclaw/README.md) |
+| Smithery | [Server listing](https://smithery.ai/servers/dev-ko1g/rchilli) |
 
-RChilli MCP Hub uses **OAuth 2.1 Authorization Code + PKCE (S256)** for
-interactive clients and **OAuth 2.0 client_credentials** for server-to-server
-integrations.
+An integration guide does not imply marketplace approval or availability for every account or platform version.
 
-### Interactive flow (Claude, Cursor, Cline)
+## Available MCP Tools
 
-```text
-Your AI Client               MCP Server               RChilli Auth
-─────────────────────   ───────────────────────   ──────────────────────
-1. Discover config   →  /.well-known/
-                         oauth-authorization-server
-                         ← issuer, endpoints
+### Resume and Job Description Parsing (3)
 
-2. Open login        →  GET /authorize
-                         ← RChilli login page
+| Tool | Description |
+| --- | --- |
+| `extract_resume_data` | Extract structured candidate information from resumes. |
+| `extract_resume_data_from_url` | Parse a resume from a supported document URL. |
+| `extract_job_data` | Extract structured requirements from job descriptions. |
 
-3. User logs in      →  POST /authorize         → validates credentials
-                         ← 302 redirect + code   ← auth code
+### Skills and Job Taxonomy (4)
 
-4. Exchange code     →  POST /token
-   + PKCE verifier       ← Bearer token
+| Tool | Description |
+| --- | --- |
+| `lookup_skill` | Retrieve standardized skill information. |
+| `lookup_job_profile` | Retrieve standardized job profile information. |
+| `autocomplete_skill` | Suggest skills from partial input. |
+| `autocomplete_job_profile` | Suggest job profiles from partial input. |
 
-5. Every tool call   →  Authorization: Bearer <token>
-                         injects userkey + subuserid
-                         → tool executes
-```
+### Document Processing and Utilities (7)
 
-**What this means for you:**
+| Tool | Description |
+| --- | --- |
+| `redact_resume` | Redact selected personal information for anonymized review. |
+| `reformat_resume_with_template` | Reformat resumes using supported templates. |
+| `convert_document_format` | Convert documents between supported formats. |
+| `tag_entities` | Identify and tag HR-related entities in text. |
+| `extract_contacts` | Extract structured contact information. |
+| `geolocate` | Resolve location information into structured geographic data. |
+| `classify_job_zone` | Classify job profiles using O*NET Job Zones. |
 
-- The full OAuth flow opens automatically in a popup
-- Access tokens refresh every **1 hour** silently
-- Sessions stay active for **30 days** via refresh token
+### Search and Matching (5)
 
-### Server-to-server (client_credentials)
+| Tool | Description |
+| --- | --- |
+| `score_resume_against_jd` | Evaluate a candidate resume against a job description. |
+| `score_jd_against_resume` | Evaluate job requirements against a candidate resume. |
+| `find_matches_in_index` | Find relevant matches in indexed documents. |
+| `search_indexed_documents` | Search previously indexed documents. |
+| `index_document` | Add documents to the Search & Match index. |
 
-```http
-POST /token
-Content-Type: application/x-www-form-urlencoded
+### Recruitment and Talent Intelligence Agents (14)
 
-grant_type=client_credentials&client_id=YOUR_ID&client_secret=YOUR_SECRET
-```
+| Tool | Description |
+| --- | --- |
+| `analyze_hr_call` | Analyze recruiting conversations and identify insights and action items. |
+| `match_end_to_end` | Perform end-to-end candidate and job matching. |
+| `map_job_to_skills` | Generate relevant skills and skill priorities for a job title. |
+| `generate_jd` | Generate job descriptions from role requirements. |
+| `generate_interview_questions` | Generate role-relevant interview questions. |
+| `analyze_skill_gap` | Identify skill gaps against target role requirements. |
+| `recommend_learning_path` | Recommend learning paths based on development needs. |
+| `detect_bias` | Identify potentially biased language or criteria. |
+| `normalize_candidate_data` | Standardize candidate information. |
+| `screen_application_batch` | Analyze candidate applications to support screening. |
+| `detect_resume_suspicion` | Flag potentially suspicious resume claims or inconsistencies. |
+| `normalize_hr_data_with_lov` | Map HR data to configured List of Values (LoV) entries. |
+| `skill_mapping` | Extract and normalize candidate skills. |
+| `analyze_skill_adjacency` | Identify related skills and potential development opportunities. |
 
----
+### Agent Management (1)
 
-## ⚡ Quick Connect
+| Tool | Description |
+| --- | --- |
+| `manage_rchilli_agents` | List, enable, disable and configure authorized RChilli AI agents. |
 
-### Claude Desktop
+Tool availability, parameters and supported document formats may depend on account permissions and server capabilities. Discover the current tool catalog and input schemas using `tools/list` before executing tools.
 
-Add to your `claude_desktop_config.json`:
+## Response and Error Handling
 
-```json
-{
-  "mcpServers": {
-    "rchilli-mcp-hub": {
-      "transport": "streamable-http",
-      "url": "https://mcp.rchilli.ai/mcp"
-    }
-  }
-}
-```
+RChilli MCP uses JSON-RPC 2.0 over Streamable HTTP, with JSON or Server-Sent Events responses.
 
-### Claude.ai Connector
+Tool results may contain `content`, `structuredContent` and `isError`. Business response schemas vary by tool. Clients should inspect both protocol-level errors and tool-specific success or failure indicators.
 
-| Field | Value |
-|-------|-------|
-| Server URL | `https://mcp.rchilli.ai/mcp` |
-| Client ID | Your RChilli Client ID |
-| Client Secret | Your RChilli Client Secret |
+Do not automatically replay operations that modify data or agent settings. Review operation-specific requirements before retrying failed requests.
 
-### Cursor / Cline / VS Code
+## Security and Responsible Use
 
-Set transport to **Streamable HTTP**, URL to `https://mcp.rchilli.ai/mcp`.
-The OAuth popup opens on first connect and credentials are stored for reuse.
+- Communication with the MCP endpoint uses HTTPS.
+- Keep access tokens and client credentials out of source code, logs and public repositories.
+- Use authorized accounts and submit only candidate data you are permitted to process.
+- Review data retention and processing terms for the applicable RChilli service.
+- Obtain appropriate authorization before indexing documents or modifying agent settings.
+- Use AI-generated recruitment insights to support human review, not as guarantees of accuracy, fairness or regulatory compliance.
 
-### 🔌 Other MCP Clients
+Report vulnerabilities according to the [Security Policy](./SECURITY.md).
 
-Any MCP client that supports **Streamable HTTP** transport can connect
-to RChilli MCP Hub using the production endpoint directly.
-
-#### Smithery
-
-```bash
-npm install -g smithery
-smithery mcp add dev-ko1g/rchilli
-```
-
-Or browse the listing at:
-
-[https://smithery.ai/servers/dev-ko1g/rchilli](https://smithery.ai/servers/dev-ko1g/rchilli)
-
----
-
-## 🛠️ Available Tools
-
-`userkey` and `subuserid` are injected automatically from your Bearer token — you never need to pass them manually.
-
----
-
-### 📄 Resume & Job Description Parsing
-
-| Tool | What It Does |
-|------|-------------|
-| `extract_resume_data` | Extracts and converts resumes, CVs, and candidate documents into structured, searchable profiles with contact details, skills, experience, education, certifications, and taxonomy-enriched data. Supports 40+ languages, batch mode, and resume reprocessing. Auto-fills ATS fields in under 10 seconds — documented to increase candidate conversion by up to 194%. |
-| `extract_resume_data_from_url` | Accepts a direct URL to a PDF, DOCX, or RTF file and returns the same normalized JSON profile as the Resume Data Extraction tool. Ideal for pipeline automation where resumes are stored in cloud storage, S3, or email attachments. |
-| `extract_job_data` | Extracts and converts job descriptions into structured hiring data including job title, required skills, preferred skills, responsibilities, experience, education, and taxonomy-normalized role requirements for recruitment automation and candidate matching. |
-
----
-
-### 🔍 Skills & Job Taxonomy
-
-| Tool | What It Does |
-|------|-------------|
-| `lookup_skill` | Returns authoritative detail for a known skill including description, all aliases, related skills, proficiency levels, and O*NET/ESCO mappings. Use when you need the complete record rather than a ranked search. |
-| `lookup_job_profile` | Returns authoritative detail for a known job profile including canonical title, SOC/O*NET code, job family, typical required and preferred skills, salary bands, and work context. |
-| `autocomplete_skill` | Accepts a partial skill string (min 2 chars) and returns up to 10 ranked autocomplete suggestions with canonical names and categories. Prevents free-text entry errors and keeps skill data clean at point of entry. |
-| `autocomplete_job_profile` | Accepts a partial job title string and returns ranked autocomplete suggestions with canonical titles and job families. Ensures job titles map to taxonomy profiles from the moment a recruiter starts typing. |
-
----
-
-### 🧹 Redaction, Documents & Utilities
-
-| Tool | What It Does |
-|------|-------------|
-| `redact_resume` | Redacts personally identifiable information from candidate profiles to support anonymized review, bias-aware screening, compliance workflows, and audit logs. Configurable redaction scope. Idempotent. |
-| `reformat_resume_with_template` | Accepts any structured candidate profile and applies one of six branded templates (TM001–TM006) to produce a consistently formatted output document in PDF, DOCX, RTF, or HTML. Eliminates manual reformatting and enforces brand consistency at scale. |
-| `convert_document_format` | Accepts a document as base64 or URL and converts between PDF, DOCX, RTF, HTML, and plain text. Preserves formatting fidelity. Useful as a pre-processing step before data extraction on non-standard file types. |
-| `tag_entities` | Takes already-extracted HR text and annotates it by wrapping each recognized entity in a structured XML-style label inline — covering 10+ HR-specific entity types including job title, skill, city, degree, organization, person name, state, country, date, and year. |
-| `extract_contacts` | Identifies and structures names, emails, phone numbers, LinkedIn URLs, and addresses with field-level confidence scores from candidate records, emails, or documents. Safe for GDPR/CCPA workflows. |
-| `geolocate` | Converts partial or informal location text into structured city, state, country, ISO codes, latitude, and longitude. Enables radius-based candidate and job search and supports workforce planning analytics. |
-| `classify_job_zone` | Reads the job profile from a resume or job description and returns its O*NET Job Zone (1–5) based on education, experience, and training criteria. Enables candidate-to-role fit filtering, compensation benchmarking, and over/under-qualification flagging. |
-
----
-
-### 🔎 Search & Matching
-
-| Tool | What It Does |
-|------|-------------|
-| `score_resume_against_jd` | Accepts one resume and one Job Description (no index required) and returns an overall match score, dimension scores, skill gap list, and natural-language explanation. Bias-controlled and audit-ready. |
-| `find_matches_in_index` | Accepts a resume or Job Description as input and returns the top-N most similar documents from the indexed corpus ranked by semantic similarity. No index setup required for the input document. |
-| `search_indexed_documents` | Accepts a query string and returns ranked document references from the tenant's pre-populated index. Supports Boolean and semantic search modes. Requires documents to be indexed before use. |
-| `index_document` | Index any resume or job description into RChilli's Search & Match engine so it can be searched, matched, updated, and reused across downstream recruitment workflows. |
-
----
-
-### 🤖 AI Agents
-
-| Tool | Agent | What It Does |
-|------|-------|--------------|
-| `analyze_hr_call` | HR Call Analyzer Agent | Analyze recruiting calls for insights, sentiment, and action items. |
-| `match_end_to_end` | End-to-End Matching Agent | Run complete candidate and job matching workflows. |
-| `map_job_to_skills` | Job-to-Skill Mapping Agent | Map job descriptions to required and preferred skill taxonomies. |
-| `generate_jd` | Job Description Builder | Create job descriptions from role inputs. |
-| `generate_interview_questions` | Interview Question Generation | Generate interview questions from job and candidate data. |
-| `analyze_skill_gap` | Skill Gap Analysis | Identify gaps between a profile and a target role. |
-| `recommend_learning_path` | Learning Path Recommendations | Recommend learning paths based on skill gaps. |
-| `detect_bias` | Bias Detection Agent | Detect biased hiring language in Job Descriptions and screening criteria. |
-| `normalize_candidate_data` | Candidate Data Normalization Agent | Standardize candidate data across multiple ATS systems. |
-| `screen_application_batch` | Prescreening Agent | Screen a batch of candidates and recommend next actions. |
-| `detect_resume_suspicion` | Integrity Detection Agent | Flag suspicious claims or inconsistencies in candidate profiles. |
-| `normalize_hr_data_with_lov` | Normalize HR Data with LOV | Map raw HR data values — degrees, universities, certifications, job profiles, skills, and locations — to standardized List of Values (LoV) entries based on your configured LoV categories. |
-| `skill_mapping` | Skill Mapping Agent | Extract, cluster, normalize, and infer a candidate's full skill profile from resume text — returning a structured, taxonomy-mapped skill set with explanatory notes in a recruiter-ready HTML output. |
-| `analyze_skill_adjacency` | Skill Adjacency Graph Agent | Query RChilli's skill adjacency graph to find related skills, identify candidate skill gaps, check near-fit candidates against a role, and recommend learning paths — all from a single talent intelligence engine. |
-
----
-
-## 📦 Response Format
-
-Every tool returns the same consistent envelope:
-
-```json
-{
-  "success": true,
-  "data": {},
-  "meta": {
-    "trace_id": "3e4f1a2b-uuid",
-    "latency_ms": 312.45
-  }
-}
-```
-
-Errors return `success: false` with a structured `error` object:
-
-```json
-{
-  "success": false,
-  "error": {
-    "code": "RCHILLI_API_ERROR",
-    "message": "Invalid credentials",
-    "retryable": false
-  },
-  "meta": {
-    "trace_id": "3e4f1a2b-uuid",
-    "latency_ms": 88.12
-  }
-}
-```
-
-`retryable: true` is set for rate-limit and transient errors so your
-agent can automatically retry without human intervention.
-
----
-
-## Frequently Asked Questions
-
-**What AI clients work with RChilli MCP Hub?**
-
-Any MCP-enabled client — Claude Desktop, Claude.ai, Cursor, Cline,
-Windsurf, Zed, and VS Code. Any client supporting Streamable HTTP works.
-
-**Do I need an API key?**
-
-No API key required. RChilli MCP Hub uses OAuth 2.1. Enter your RChilli
-Client ID and Secret once — the full login flow opens automatically.
-
-**How do I get RChilli credentials?**
-
-Sign up or log in at https://myaccount.rchilli.com/account/login and
-get your Client ID and Secret from the dashboard.
-
-**What file formats are supported for resume parsing?**
-
-PDF, DOCX, DOC, RTF, HTML, and 15+ additional formats across 40+ languages.
-
-**Is my resume data stored by the MCP server?**
-
-No. The MCP layer does not store any resume or candidate data. All data
-in transit is encrypted via TLS 1.3.
-
-**Can I use this for server-to-server integrations?**
-
-Yes. OAuth 2.0 client_credentials grant is supported for automated
-pipelines — no browser login needed.
-
-**What happens if a tool call fails?**
-
-All errors return a structured JSON envelope with a code, message, and
-retryable flag. Retryable is true for rate-limit and transient errors.
-
-**Does it support batch processing?**
-
-Yes. `extract_resume_data` supports batch mode to process legacy databases
-or migration backlogs overnight at scale.
-
----
-
-## 🔑 Get Access
-
-RChilli MCP Hub requires a valid RChilli account with an active plan.
+## Resources and Support
 
 | Resource | Link |
-|----------|------|
-| Sign up / Login | https://myaccount.rchilli.com/account/login |
-| Plans & Pricing | https://docs.rchilli.com/kc/Plan_Subscription_and_cost |
-| Documentation | https://docs.rchilli.com/kc/index.html |
-| Help Desk | https://help.rchilli.com/hc/en-us |
-| Smithery Listing | https://smithery.ai/servers/dev-ko1g/rchilli |
-| Support | support@rchilli.com |
-| Security | it@rchilli.com |
+| --- | --- |
+| RChilli website | [rchilli.com](https://www.rchilli.com) |
+| MyAccount | [Sign up or log in](https://myaccount.rchilli.com/account/login) |
+| Documentation | [RChilli Knowledge Center](https://docs.rchilli.com/kc/index.html) |
+| Plans and pricing | [Subscription and cost](https://docs.rchilli.com/kc/Plan_Subscription_and_cost) |
+| Help desk | [RChilli Support](https://help.rchilli.com/hc/en-us) |
+| Support email | support@rchilli.com |
+| Security email | it@rchilli.com |
+
+## License
+
+See the repository [LICENSE](./LICENSE) and applicable package-specific licensing terms.
 
 ---
 
 <div align="center">
-  <sub>
-    Built on 15+ years of HR data intelligence. Trusted by organizations worldwide.
-    <br/>
-    <a href="https://www.rchilli.com">rchilli.com</a>
-    &nbsp;·&nbsp;
-    <a href="https://mcp.rchilli.ai">mcp.rchilli.ai</a>
-    &nbsp;·&nbsp;
-    <a href="https://smithery.ai/servers/dev-ko1g/rchilli">Smithery</a>
-  </sub>
+  <sub>RChilli Inc. &nbsp;·&nbsp; <a href="https://www.rchilli.com">rchilli.com</a> &nbsp;·&nbsp; <a href="https://mcp.rchilli.ai">mcp.rchilli.ai</a></sub>
 </div>
-

@@ -1,7 +1,7 @@
 <div align="center">
   <img src="../../RChilli_Logo_JPG.jpg" alt="RChilli Logo" width="220" />
 
-  <h1>RChilli MCP Hub for OpenAI</h1>
+  <h1>RChilli MCP for OpenAI</h1>
 
   <p><strong>Connect OpenAI's Responses API (remote MCP tool) to RChilli's HR Intelligence tools</strong></p>
 </div>
@@ -10,11 +10,11 @@
 
 ## Overview
 
-RChilli MCP Hub is a remote MCP server reachable over **Streamable HTTP** with **OAuth 2.1** authentication. It can be attached to any OpenAI client that supports the `mcp` tool type in the Responses API.
+RChilli MCP is a remote MCP server reachable over **Streamable HTTP** with **OAuth 2.1** authentication. It can be attached to any OpenAI client that supports the `mcp` tool type in the Responses API.
 
 - **MCP Endpoint:** `https://mcp.rchilli.ai/mcp`
 - **Transport:** Streamable HTTP
-- **MCP Spec:** 2025-11-26
+- **MCP Spec:** 2025-11-25
 - **Auth:** OAuth 2.1 Authorization Code + PKCE (S256), or OAuth 2.0 `client_credentials` for server-to-server use
 
 See the [root README](../../README.md) for the full tool catalog, response format, and FAQ.
@@ -107,5 +107,5 @@ Access tokens refresh every hour; sessions stay active for 30 days via refresh t
 ---
 
 <div align="center">
-  <sub>Part of <a href="../../README.md">RChilli MCP Hub</a> &nbsp;·&nbsp; <a href="https://mcp.rchilli.ai">mcp.rchilli.ai</a></sub>
+  <sub>Part of <a href="../../README.md">RChilli MCP</a> &nbsp;·&nbsp; <a href="https://mcp.rchilli.ai">mcp.rchilli.ai</a></sub>
 </div>

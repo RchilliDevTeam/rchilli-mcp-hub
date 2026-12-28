@@ -1,7 +1,7 @@
 <div align="center">
   <img src="../../RChilli_Logo_JPG.jpg" alt="RChilli Logo" width="220" />
 
-  <h1>RChilli MCP Hub for Claude</h1>
+  <h1>RChilli MCP for Claude</h1>
 
   <p><strong>Connect Claude Desktop and Claude.ai to RChilli's HR Intelligence tools</strong></p>
 </div>
@@ -10,11 +10,11 @@
 
 ## Overview
 
-RChilli MCP Hub exposes RChilli's resume parsing, job description analysis, candidate matching, skills taxonomy, redaction, and document conversion tools to Claude through the Model Context Protocol (MCP), using **Streamable HTTP** transport and **OAuth 2.1**.
+RChilli MCP exposes RChilli's resume parsing, job description analysis, candidate matching, skills taxonomy, redaction, and document conversion tools to Claude through the Model Context Protocol (MCP), using **Streamable HTTP** transport and **OAuth 2.1**.
 
 - **MCP Endpoint:** `https://mcp.rchilli.ai/mcp`
 - **Transport:** Streamable HTTP
-- **MCP Spec:** 2025-11-26
+- **MCP Spec:** 2025-11-25
 - **Auth:** OAuth 2.1 Authorization Code + PKCE (S256)
 
 See the [root README](../../README.md) for the full tool catalog, response format, and FAQ.
@@ -40,7 +40,7 @@ Restart Claude Desktop. On first use of an RChilli tool, Claude opens the RChill
 
 ## Claude.ai Connector
 
-Add RChilli MCP Hub as a custom connector in Claude.ai using the following fields:
+Add RChilli MCP as a custom connector in Claude.ai using the following fields:
 
 | Field | Value |
 |-------|-------|
@@ -52,7 +52,7 @@ Add RChilli MCP Hub as a custom connector in Claude.ai using the following field
 
 ## Authentication flow
 
-RChilli MCP Hub uses **OAuth 2.1 Authorization Code + PKCE (S256)** for interactive clients such as Claude Desktop and Claude.ai.
+RChilli MCP uses **OAuth 2.1 Authorization Code + PKCE (S256)** for interactive clients such as Claude Desktop and Claude.ai.
 
 1. Claude discovers OAuth configuration at `/.well-known/oauth-authorization-server`.
 2. Claude opens the RChilli login page (`GET /authorize`).
@@ -77,5 +77,5 @@ Access tokens refresh silently every hour; sessions stay active for 30 days via 
 ---
 
 <div align="center">
-  <sub>Part of <a href="../../README.md">RChilli MCP Hub</a> &nbsp;·&nbsp; <a href="https://mcp.rchilli.ai">mcp.rchilli.ai</a></sub>
+  <sub>Part of <a href="../../README.md">RChilli MCP</a> &nbsp;·&nbsp; <a href="https://mcp.rchilli.ai">mcp.rchilli.ai</a></sub>
 </div>

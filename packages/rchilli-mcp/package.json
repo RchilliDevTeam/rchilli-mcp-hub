@@ -1,0 +1,72 @@
+{
+  "name": "rchilli-mcp",
+  "version": "1.0.0",
+  "description": "Official RChilli MCP client SDK for AI-powered recruitment, talent intelligence, resume parsing, job description parsing, candidate matching, and skill analysis.",
+  "main": "./dist/index.js",
+  "scripts": {
+    "test": "npm run build && node --test tests/*.test.js",
+    "build": "tsc -p tsconfig.json",
+    "typecheck": "tsc --noEmit",
+    "prepack": "npm run build",
+    "test:coverage": "npm run build && node --experimental-test-coverage --test-coverage-lines=90 --test-coverage-branches=85 --test-coverage-functions=90 --test tests/*.test.js"
+  },
+  "keywords": [
+    "rchilli",
+    "mcp",
+    "model-context-protocol",
+    "recruitment",
+    "resume-parser",
+    "talent-intelligence",
+    "candidate-matching",
+    "hr-tech",
+    "ai-agents",
+    "sdk",
+    "mcp-client",
+    "typescript",
+    "oauth2",
+    "automation",
+    "recruitment-ai"
+  ],
+  "license": "UNLICENSED",
+  "type": "module",
+  "types": "./dist/index.d.ts",
+  "homepage": "https://www.rchilli.com",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/RchilliDevTeam/rchilli-mcp-hub.git",
+    "directory": "packages/rchilli-mcp"
+  },
+  "bugs": {
+    "url": "https://github.com/RchilliDevTeam/rchilli-mcp-hub/issues"
+  },
+  "private": true,
+  "author": {
+    "name": "RChilli Inc.",
+    "email": "rchilli@rchilli.com",
+    "url": "https://www.rchilli.com"
+  },
+  "dependencies": {
+    "@modelcontextprotocol/sdk": "1.32.3",
+    "zod": "4.6.7"
+  },
+  "devDependencies": {
+    "@types/node": "24.19.5",
+    "typescript": "5.9.2"
+  },
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js",
+      "default": "./dist/index.js"
+    }
+  },
+  "engines": {
+    "node": ">=24"
+  },
+  "files": [
+    "dist",
+    "README.md",
+    "LICENSE",
+    "CHANGELOG.md"
+  ]
+}

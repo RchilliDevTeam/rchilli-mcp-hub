@@ -1,7 +1,7 @@
 <div align="center">
   <img src="../../RChilli_Logo_JPG.jpg" alt="RChilli Logo" width="220" />
 
-  <h1>RChilli MCP Hub for Gemini</h1>
+  <h1>RChilli MCP for Gemini</h1>
 
   <p><strong>Connect Gemini CLI to RChilli's HR Intelligence tools</strong></p>
 </div>
@@ -10,11 +10,11 @@
 
 ## Overview
 
-RChilli MCP Hub is a remote MCP server over **Streamable HTTP** with **OAuth 2.1** authentication, compatible with Gemini CLI's `mcpServers` configuration.
+RChilli MCP is a remote MCP server over **Streamable HTTP** with **OAuth 2.1** authentication, compatible with Gemini CLI's `mcpServers` configuration.
 
 - **MCP Endpoint:** `https://mcp.rchilli.ai/mcp`
 - **Transport:** Streamable HTTP
-- **MCP Spec:** 2025-11-26
+- **MCP Spec:** 2025-11-25
 - **Auth:** OAuth 2.1 Authorization Code + PKCE (S256)
 
 See the [root README](../../README.md) for the full tool catalog, response format, and FAQ.
@@ -23,7 +23,7 @@ See the [root README](../../README.md) for the full tool catalog, response forma
 
 ## Configure in Gemini CLI
 
-Add RChilli MCP Hub to the `mcpServers` object in your Gemini CLI `settings.json`, using the `httpUrl` field for Streamable HTTP transport:
+Add RChilli MCP to the `mcpServers` object in your Gemini CLI `settings.json`, using the `httpUrl` field for Streamable HTTP transport:
 
 ```json
 {
@@ -64,5 +64,5 @@ Access tokens refresh silently every hour; sessions stay active for 30 days via 
 ---
 
 <div align="center">
-  <sub>Part of <a href="../../README.md">RChilli MCP Hub</a> &nbsp;·&nbsp; <a href="https://mcp.rchilli.ai">mcp.rchilli.ai</a></sub>
+  <sub>Part of <a href="../../README.md">RChilli MCP</a> &nbsp;·&nbsp; <a href="https://mcp.rchilli.ai">mcp.rchilli.ai</a></sub>
 </div>
