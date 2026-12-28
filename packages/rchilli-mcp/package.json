@@ -39,7 +39,7 @@
   "bugs": {
     "url": "https://github.com/RchilliDevTeam/rchilli-mcp-hub/issues"
   },
-  "private": true,
+  "private": false,
   "author": {
     "name": "RChilli Inc.",
     "email": "rchilli@rchilli.com",

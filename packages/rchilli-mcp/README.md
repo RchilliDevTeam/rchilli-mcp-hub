@@ -14,7 +14,7 @@ Official RChilli Model Context Protocol (MCP) SDK for integrating AI-powered rec
 
 ## Installation
 
-Once publicly available, install the RChilli MCP SDK from the npm registry:
+Install the RChilli MCP SDK from the npm registry:
 
 ```bash
 
@@ -31,15 +31,10 @@ The SDK manages communication with the RChilli MCP server using Streamable HTTP.
 ## Authentication
 
 | Method | Recommended Usage |
-
 |---|---|
-
 | MyAccount | Interactive browser-based OAuth authentication |
-
 | Client Credentials | Backend services and automated workflows |
-
 | Access Token | Applications with an existing OAuth access token |
-
 | Access Token Provider | Applications managing their own token lifecycle |
 
 MyAccount authentication uses OAuth Authorization Code with PKCE S256. Only one authentication method should be configured per client.
@@ -95,23 +90,14 @@ Tool availability depends on account permissions and server configuration. Use d
 ## SDK Methods
 
 | Method | Description |
-
 |---|---|
-
 | `connect()` | Establish an MCP connection |
-
 | `listTools()` | Discover authorized tools |
-
 | `getToolSchema(name)` | Retrieve tool input schema |
-
 | `callTool(name, args)` | Execute an MCP tool |
-
 | `ping()` | Verify connectivity |
-
 | `isConnected()` | Check connection state |
-
 | `getConnectionStatus()` | Retrieve connection status |
-
 | `close()` | Close the connection |
 
 ## Features
@@ -139,13 +125,9 @@ The SDK is designed for compatible Node.js applications, AI agents, automation w
 Dedicated platform integrations are maintained separately.
 
 | Integration | Package |
-
 |---|---|
-
 | Universal SDK | `rchilli-mcp` |
-
 | n8n | `n8n-nodes-rchilli` |
-
 | OpenClaw | `@rchillidevteam/openclaw-rchilli-mcp` |
 
 ## Development and Testing
@@ -165,19 +147,12 @@ npm audit
 SDK release validation results:
 
 | Metric | Result |
-
 |---|---:|
-
 | Automated tests passed | 103/103 |
-
 | Line coverage | 94.69% |
-
 | Branch coverage | 91.81% |
-
 | Function coverage | 98.21% |
-
 | Reported production dependency vulnerabilities | 0 |
-
 | Production tool discovery | 34/34 |
 
 ## Limitations
