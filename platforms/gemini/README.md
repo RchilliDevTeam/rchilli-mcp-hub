@@ -47,7 +47,7 @@ Run `/mcp` inside Gemini CLI to confirm the server connected and to list the dis
 3. Gemini CLI exchanges the authorization code (with PKCE verifier) for a Bearer token at `/token`.
 4. Every tool call sends `Authorization: Bearer <token>`; `userkey` and `subuserid` are injected automatically from the token.
 
-Access tokens refresh silently every hour; sessions stay active for 30 days via refresh token.
+Token refresh and session lifetime depend on the client implementation and server configuration.
 
 ---
 

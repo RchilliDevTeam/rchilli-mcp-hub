@@ -43,7 +43,7 @@ Content-Type: application/x-www-form-urlencoded
 grant_type=client_credentials&client_id=YOUR_ID&client_secret=YOUR_SECRET
 ```
 
-`userkey` and `subuserid` are injected automatically from the authenticated token — never pass them manually as workflow parameters. Access tokens refresh every hour; sessions stay active for 30 days via refresh token.
+`userkey` and `subuserid` are injected automatically from the authenticated token — never pass them manually as workflow parameters. Token refresh and session lifetime depend on the client implementation and server configuration.
 
 ---
 
