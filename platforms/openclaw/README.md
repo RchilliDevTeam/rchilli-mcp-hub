@@ -1,7 +1,7 @@
-## RChilli MCP Hub
+## RChilli MCP
 Connect OpenClaw to RChilli's AI-powered recruitment and HR intelligence tools through secure OAuth 2.0 authentication and the Model Context Protocol (MCP).
 
-RChilli MCP Hub enables OpenClaw agents to access recruitment automation, resume parsing, job description analysis, candidate matching, skill intelligence, document processing, and HR data normalization capabilities through a centralized MCP integration.
+RChilli MCP enables OpenClaw agents to access recruitment automation, resume parsing, job description analysis, candidate matching, skill intelligence, document processing, and HR data normalization capabilities through a centralized MCP integration.
 
 ## Listing details
 
@@ -93,11 +93,11 @@ Every tool call, including resume and job description content sent through it, g
 
 Resumes and recruitment documents may contain personal or confidential information. Users should process only documents they are authorized to access and follow applicable organizational data privacy policies.
 
-RChilli MCP Hub uses OAuth 2.0 authentication, and access to tools depends on the authenticated user's RChilli account permissions.
+RChilli MCP uses OAuth 2.0 authentication, and access to tools depends on the authenticated user's RChilli account permissions.
 
 ## Build and publish
 
-Run the following commands from the RChilli MCP Hub plugin project directory.
+Run the following commands from the RChilli MCP plugin project directory.
 
 **Install dependencies:**
 

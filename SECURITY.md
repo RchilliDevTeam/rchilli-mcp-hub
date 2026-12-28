@@ -2,7 +2,7 @@
 
 ## Reporting a Vulnerability
 
-If you discover a security vulnerability in RChilli MCP Hub,
+If you discover a security vulnerability in RChilli MCP,
 please report it responsibly.
 
 **Do not** open a public GitHub issue for security vulnerabilities.

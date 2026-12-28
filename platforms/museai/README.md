@@ -1,7 +1,7 @@
 <div align="center">
   <img src="../../RChilli_Logo_JPG.jpg" alt="RChilli Logo" width="220" />
 
-  <h1>RChilli MCP Hub for Muse AI</h1>
+  <h1>RChilli MCP for Muse AI</h1>
 
   <p><strong>Bringing RChilli's HR Intelligence tools to Muse, Meta's personal AI agent</strong></p>
 </div>
@@ -12,11 +12,11 @@
 
 Muse (Meta's personal AI agent) accepts third-party integrations through the **Muse Connector Platform** (`platform.muse.ai`), a submission-and-review process rather than a self-serve MCP configuration file. This differs from clients that read a local `mcp.json`/`mcpServers` file directly.
 
-RChilli MCP Hub's underlying service remains the same regardless of platform:
+RChilli MCP's underlying service remains the same regardless of platform:
 
 - **MCP Endpoint:** `https://mcp.rchilli.ai/mcp`
 - **Transport:** Streamable HTTP
-- **MCP Spec:** 2025-11-26
+- **MCP Spec:** 2025-11-25
 - **Auth:** OAuth 2.1 Authorization Code + PKCE (S256)
 
 See the [root README](../../README.md) for the full tool catalog, response format, and FAQ.
@@ -31,16 +31,16 @@ Per Muse's published connector guidelines:
 2. **Submit for review** — Meta reviews the connector for functional, security, and legal requirements, including end-to-end testing.
 3. **Appear in the directory** — once approved, users can find and enable the connector inside Muse; editors may feature select connectors.
 
-Key platform requirements relevant to RChilli MCP Hub:
+Key platform requirements relevant to RChilli MCP:
 
 - Connectors should **complete tasks**, not just link out to a browser flow (for example, returning fully structured resume or JD data rather than a link to re-run parsing elsewhere).
-- Connectors should **add value beyond the browser** — RChilli MCP Hub's structured, taxonomy-enriched output (200+ resume fields, ONet/ESCO mappings) satisfies this by returning data Muse cannot extract from a plain web page.
+- Connectors should **add value beyond the browser** — RChilli MCP's structured, taxonomy-enriched output (200+ resume fields, ONet/ESCO mappings) satisfies this by returning data Muse cannot extract from a plain web page.
 - When connecting via OAuth, Muse recommends offering users a **Read Only** permission option where possible.
-- Tools are classified as **Read**, **Write**, or **Sensitive write**; RChilli MCP Hub's parsing, matching, and taxonomy tools are read-oriented, while anything that writes to a tenant's index (e.g., `index_document`) should be classified as a write.
+- Tools are classified as **Read**, **Write**, or **Sensitive write**; RChilli MCP's parsing, matching, and taxonomy tools are read-oriented, while anything that writes to a tenant's index (e.g., `index_document`) should be classified as a write.
 
 ---
 
-## Submitting RChilli MCP Hub as a Muse connector
+## Submitting RChilli MCP as a Muse connector
 
 1. Review the current [Muse Connector Platform guidelines](https://platform.muse.ai/docs) for the latest functional, security, and legal requirements.
 2. Submit the connector at [platform.muse.ai](https://platform.muse.ai) with the RChilli MCP endpoint, OAuth details, and tool documentation.
@@ -53,7 +53,7 @@ Key platform requirements relevant to RChilli MCP Hub:
 
 ## Authentication
 
-RChilli MCP Hub uses OAuth 2.1 Authorization Code + PKCE (S256) for interactive sign-in. `userkey` and `subuserid` are injected automatically from the authenticated token — never pass them manually.
+RChilli MCP uses OAuth 2.1 Authorization Code + PKCE (S256) for interactive sign-in. `userkey` and `subuserid` are injected automatically from the authenticated token — never pass them manually.
 
 ---
 
@@ -70,5 +70,5 @@ RChilli MCP Hub uses OAuth 2.1 Authorization Code + PKCE (S256) for interactive 
 ---
 
 <div align="center">
-  <sub>Part of <a href="../../README.md">RChilli MCP Hub</a> &nbsp;·&nbsp; <a href="https://mcp.rchilli.ai">mcp.rchilli.ai</a></sub>
+  <sub>Part of <a href="../../README.md">RChilli MCP</a> &nbsp;·&nbsp; <a href="https://mcp.rchilli.ai">mcp.rchilli.ai</a></sub>
 </div>

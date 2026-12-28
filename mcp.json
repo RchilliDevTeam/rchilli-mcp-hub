@@ -1,18 +1,25 @@
 {
   "name": "rchilli-mcp-hub",
   "version": "1.1.0",
-  "description": "RChilli HR Intelligence MCP — parse resumes and job descriptions, match candidates, enrich skills with ONet/ESCO taxonomy, redact bias fields, and convert documents through any MCP-enabled AI assistant.",
+  "description": "RChilli MCP provides AI-powered recruitment, talent intelligence, resume parsing, job description parsing, candidate matching, skill analysis, and agent management through the Model Context Protocol.",
   "endpoint": "https://mcp.rchilli.ai/mcp",
   "transport": "streamable-http",
-  "mcpSpec": "2025-11-26",
+  "mcpSpec": "2025-11-25",
   "auth": {
     "type": "oauth2",
-    "grant_types": ["authorization_code", "client_credentials"],
+    "grant_types": [
+      "authorization_code",
+      "client_credentials"
+    ],
     "pkce": true,
     "discovery": "https://mcp.rchilli.ai/.well-known/oauth-authorization-server"
   },
-  "tools_count": 32,
-  "categories": ["HR Technology", "AI & Machine Learning", "Productivity"],
+  "tools_count": 34,
+  "categories": [
+    "HR Technology",
+    "AI & Machine Learning",
+    "Productivity"
+  ],
   "tools": [
     {
       "name": "extract_resume_data",
@@ -141,6 +148,14 @@
     {
       "name": "analyze_skill_adjacency",
       "description": "Query RChilli's skill adjacency graph to find related skills, identify candidate skill gaps, check near-fit candidates against a role, and recommend learning paths — all from a single talent intelligence engine."
+    },
+    {
+      "name": "score_jd_against_resume",
+      "description": "Evaluate job description requirements against a candidate resume and return matching results."
+    },
+    {
+      "name": "manage_rchilli_agents",
+      "description": "List, enable, disable, and configure authorized RChilli AI agents."
     }
   ],
   "links": {
