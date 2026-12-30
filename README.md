@@ -1,5 +1,5 @@
 <div align="center">
-  <img src="RChilli_Logo_JPG.jpg" alt="RChilli Logo" width="280" />
+  <img src="https://raw.githubusercontent.com/RchilliDevTeam/rchilli-mcp-hub/main/RChilli_Logo_JPG.jpg" alt="RChilli Logo" width="280" />
   <h1>RChilli MCP</h1>
   <p><strong>HR Intelligence for AI Agents, Applications and Automation</strong></p>
   <p>34 MCP Tools &nbsp;|&nbsp; OAuth &nbsp;|&nbsp; Streamable HTTP</p>
